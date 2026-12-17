@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#064E3B" />
+  <title>দা'ওয়াতে ইসলামীর পরিচিতি — ডিজিটাল লাইব্রেরি</title>
+
+  <!-- বাংলা ও আরবি গুগল ফন্ট -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --emerald-deep: #064E3B;
+      --emerald-mid: #0F766E;
+      --emerald-soft: #ECFDF5;
+      --gold-accent: #B45309;
+      --gold-bright: #D97706;
+      --gold-soft: #FFFBEB;
+
+      --bg-app: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #FBFDFB;
+      --border-color: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-ar: 'Amiri', 'Scheherazade New', serif;
+      --reader-size: 18px;
+      --sidebar-w: 290px;
+      --topbar-h: 64px;
+      --bottomnav-h: 68px;
+      --radius: 16px;
+      --shadow-sm: 0 2px 10px rgba(6, 78, 59, 0.05);
+      --shadow-md: 0 8px 28px rgba(6, 78, 59, 0.08);
+    }
+
+    [data-theme="cream"] {
+      --bg-app: #F5EFE6;
+      --bg-surface: #FDF8F0;
+      --bg-elevated: #FAF3E8;
+      --border-color: #E6DAC6;
+      --text-primary: #2B2118;
+      --text-secondary: #5C4938;
+      --text-muted: #7C6855;
+      --emerald-soft: #E9F0EC;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0B1210;
+      --bg-surface: #131F1B;
+      --bg-elevated: #192823;
+      --border-color: #243831;
+      --text-primary: #ECFDF5;
+      --text-secondary: #B7CBC3;
+      --text-muted: #84A095;
+      --emerald-soft: #163028;
+      --gold-soft: #2A2112;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-bn);
+      line-height: 1.9;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .arabic-text {
+      font-family: var(--font-ar);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.38em;
+      line-height: 2.15;
+      color: var(--emerald-deep);
+      display: inline-block;
+      margin: 4px 0;
+    }
+
+    [data-theme="dark"] .arabic-text {
+      color: #6EE7B7;
+    }
+
+    .arabic-block {
+      display: block;
+      text-align: center;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(15, 118, 110, 0.16);
+      border-right: 4px solid var(--emerald-deep);
+      padding: 18px 22px;
+      border-radius: 12px;
+      margin: 18px 0;
+      font-family: var(--font-ar);
+      direction: rtl;
+      font-size: calc(var(--reader-size) * 1.48);
+      line-height: 2.25;
+      color: var(--emerald-deep);
+    }
+
+    [data-theme="dark"] .arabic-block {
+      color: #A7F3D0;
+      border-right-color: #34D399;
+    }
+
+    /* App Shell Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-brand {
+      padding: 20px 20px 16px;
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+      color: #fff;
+    }
+
+    .sidebar-brand h1 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .sidebar-brand p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+    }
+
+    .nav-group-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 10px 10px 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-bn);
+      font-size: 0.93rem;
+      font-weight: 500;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.18s ease;
+      margin-bottom: 3px;
+    }
+
+    .nav-btn:hover {
+      background: var(--emerald-soft);
+      color: var(--emerald-deep);
+    }
+
+    .nav-btn.active {
+      background: var(--emerald-deep);
+      color: #FFFFFF;
+    }
+
+    .nav-badge {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(180, 83, 9, 0.12);
+      color: var(--gold-accent);
+      font-weight: 600;
+    }
+
+    .nav-btn.active .nav-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      flex: 1;
+      margin-right: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .topbar-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    [data-theme="dark"] .topbar-title {
+      color: #6EE7B7;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-radius: 10px;
+      font-family: var(--font-bn);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--emerald-mid);
+      color: var(--emerald-deep);
+    }
+
+    .icon-btn.saved {
+      background: var(--gold-soft);
+      border-color: var(--gold-bright);
+      color: var(--gold-accent);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--border-color);
+      position: sticky;
+      top: var(--topbar-h);
+      z-index: 29;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald-deep), var(--gold-bright));
+      transition: width 0.28s ease;
+    }
+
+    /* Content Viewport */
+    .viewport {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px calc(var(--bottomnav-h) + 40px);
+    }
+
+    /* Reader Card */
+    .page-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-deep);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .cat-pill {
+      color: #6EE7B7;
+    }
+
+    .page-counter {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .page-heading {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      line-height: 1.45;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    [data-theme="dark"] .page-heading {
+      color: #A7F3D0;
+    }
+
+    .darood-strip {
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      border-right: 4px solid var(--gold-bright);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.8;
+    }
+
+    .darood-strip strong {
+      color: var(--gold-accent);
+    }
+
+    .page-body {
+      font-size: var(--reader-size);
+      line-height: 1.92;
+      color: var(--text-primary);
+    }
+
+    .page-body p {
+      margin-bottom: 14px;
+    }
+
+    .quote-box {
+      background: var(--bg-elevated);
+      border-right: 4px solid var(--emerald-mid);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 16px 0;
+      color: var(--text-secondary);
+      font-style: normal;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .mini-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--emerald-mid);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini-card h4 {
+      font-size: 0.98rem;
+      color: var(--emerald-deep);
+      margin-bottom: 4px;
+    }
+
+    [data-theme="dark"] .mini-card h4 {
+      color: #6EE7B7;
+    }
+
+    .mini-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Tools & Notes */
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .note-box {
+      margin-top: 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .note-box label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .note-box textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-bn);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      resize: vertical;
+    }
+
+    /* Prev / Next Pagination */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .pager-btn {
+      flex: 1;
+      max-width: 240px;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-surface);
+      color: var(--emerald-deep);
+      font-family: var(--font-bn);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pager-btn:hover:not(:disabled) {
+      background: var(--emerald-deep);
+      color: #fff;
+      border-color: var(--emerald-deep);
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottomnav-h);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      z-index: 50;
+      justify-content: space-around;
+      align-items: center;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .bnav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-bn);
+      font-size: 0.74rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+
+    .bnav-item.active {
+      color: var(--emerald-deep);
+    }
+
+    [data-theme="dark"] .bnav-item.active {
+      color: #6EE7B7;
+    }
+
+    .bnav-icon {
+      font-size: 1.2rem;
+    }
+
+    /* Search Input */
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-bn);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--emerald-deep);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-md); }
+      .main-area { margin-right: 0; }
+      .bottom-nav { display: flex; }
+      .page-card { padding: 20px 16px; }
+      .page-heading { font-size: 1.32rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop / Drawer Mobile) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <h1>দা'ওয়াতে ইসলামীর পরিচিতি</h1>
+        <p>ডিজিটাল লাইব্রেরি • ২১০ ভিউ কাঠামো</p>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="menuToggle" title="মেনু">☰</button>
+          <div class="topbar-title" id="topbarTitle">দা'ওয়াতে ইসলামীর পরিচিতি</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="fontDec" title="ফন্ট ছোট">A-</button>
+          <button class="icon-btn" id="fontInc" title="ফন্ট বড়">A+</button>
+          <button class="icon-btn" id="themeBtn" title="থিম পরিবর্তন">☀️</button>
+          <button class="icon-btn" id="randomBtn" title="র‍্যান্ডম মাদানী পাতা">🎲</button>
+        </div>
+      </header>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <main class="viewport" id="viewport">
+        <!-- Dynamic Page Renders Here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="bnav-item" data-route="page-001"><span class="bnav-icon">🏠</span><span>হোম</span></button>
+    <button class="bnav-item" data-route="page-010"><span class="bnav-icon">📚</span><span>বিভাগসমূহ</span></button>
+    <button class="bnav-item" data-route="page-004"><span class="bnav-icon">🔖</span><span>বুকমার্ক</span></button>
+    <button class="bnav-item" data-route="page-006"><span class="bnav-icon">🔍</span><span>সার্চ</span></button>
+    <button class="bnav-item" data-route="page-007"><span class="bnav-icon">⚙️</span><span>সেটিংস</span></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       STATE & LOCALSTORAGE
+    ===================================================================== */
+    const STORAGE_KEYS = {
+      bookmarks: 'di_bookmarks_v1',
+      notes: 'di_notes_v1',
+      theme: 'di_theme_v1',
+      fontSize: 'di_fontsize_v1',
+      lastPage: 'di_lastpage_v1'
+    };
+
+    const state = {
+      bookmarks: JSON.parse(localStorage.getItem(STORAGE_KEYS.bookmarks) || '[]'),
+      notes: JSON.parse(localStorage.getItem(STORAGE_KEYS.notes) || '{}'),
+      theme: localStorage.getItem(STORAGE_KEYS.theme) || 'light',
+      fontSize: parseInt(localStorage.getItem(STORAGE_KEYS.fontSize) || '18', 10),
+      currentId: 'page-001'
+    };
+
+    const MODULES = [
+      { id: 'home', label: 'হোম ও টুলস', start: 'page-001', count: 10 },
+      { id: 'intro', label: 'সূচনা ও দরূদের ফযীলত', start: 'page-011', count: 18 },
+      { id: 'global', label: 'সূচনা ও ২০০ দেশে বিস্তার', start: 'page-029', count: 14 },
+      { id: 'qafila', label: 'মাদানী কাফেলা ও ইতিকাফ', start: 'page-043', count: 14 },
+      { id: 'masjid', label: 'মসজিদ ও বিশেষ ভাই', start: 'page-057', count: 14 },
+      { id: 'jail', label: 'জেলখানা ও সংশোধন', start: 'page-071', count: 12 },
+      { id: 'sisters', label: 'ইসলামী বোনদের কার্যক্রম', start: 'page-083', count: 14 },
+      { id: 'inaamat', label: 'মাদানী ইনআমাত', start: 'page-097', count: 12 },
+      { id: 'muzakara', label: 'মুযাকারা ও তাবীযাতে আত্তারিয়া', start: 'page-109', count: 14 },
+      { id: 'edu', label: 'হাজী প্রশিক্ষণ ও শিক্ষাপ্রতিষ্ঠান', start: 'page-123', count: 16 },
+      { id: 'darul', label: 'দারুল ইফতা ও প্রকাশনা', start: 'page-139', count: 16 },
+      { id: 'channel', label: 'কোর্স, অনুবাদ ও মাদানী চ্যানেল', start: 'page-155', count: 16 },
+      { id: 'flowers', label: '৮টি মাদানী ফুল', start: 'page-171', count: 16 },
+      { id: 'depts', label: '৩৭টি বিভাগ ও যোগাযোগ', start: 'page-187', count: 24 }
+    ];
+
+    /* =====================================================================
+       PAGES DATA STORE — PART 1 (Pages 1–30)
+    ===================================================================== */
+    window.PAGES = [
+      {
+        id: 'page-001',
+        module: 'home',
+        category: 'হোম ড্যাশবোর্ড',
+        title: "দা'ওয়াতে ইসলামীর পরিচিতি — ডিজিটাল লাইব্রেরি",
+        darood: 'উপস্থাপনায়: মারকাযি মজলিশে শূরা (দা\'ওয়াতে ইসলামী)',
+        html: `
+          <div class="arabic-block">اَلْحَمْدُ لِلّٰہِ رَبِّ الْعَالَمِیْنَ وَالصَّلٰوۃُ وَالسَّلَامُ عَلٰی سَیِّدِ الْمُرْسَلِیْنَ<br>اَمَّا بَعْدُ فَاَعُوْذُ بِاللّٰہِ مِنَ الشَّیْطٰنِ الرَّجِیْمِ بِسْمِ اللّٰہِ الرَّحْمٰنِ الرَّحِیْمِ</div>
+          <p>শয়তান লাখো অলসতা দিবে তবুও আপনি এই রিসালাটি শুরু থেকে শেষ পর্যন্ত অবশ্যই পড়ে নিন <strong>إِنْ شَاءَ اللهُ عَزَّ وَجَلَّ</strong> আপনি নিজের মধ্যে মাদানী পরিবর্তন অনুভব করবেন।</p>
+          <div class="grid-cards">
+            <div class="mini-card" onclick="navigate('page-011')"><h4>📖 পড়া শুরু করুন</h4><p>দরূদ শরীফের ফযীলত ও সূচনা</p></div>
+            <div class="mini-card" onclick="navigate('page-010')"><h4>📚 সকল মডিউল</h4><p>১৪টি মূল বিভাগ ও সূচিপত্র</p></div>
+            <div class="mini-card" onclick="navigate('page-004')"><h4>🔖 বুকমার্ক ও নোট</h4><p>আপনার সংরক্ষিত পাতাসমূহ</p></div>
+            <div class="mini-card" onclick="openRandomPage()"><h4>🎲 র‍্যান্ডম মাদানী পাতা</h4><p>হঠাৎ একটি উপকারী পাতা পড়ুন</p></div>
+          </div>
+        `
+      },
+      {
+        id: 'page-002',
+        module: 'home',
+        category: 'অ্যাপ তথ্য',
+        title: 'ডিজিটাল লাইব্রেরি নির্দেশিকা',
+        darood: 'প্রতিটি উদ্দেশ্য সম্বলিত কাজ দরূদ শরীফ দিয়ে শুরু করুন।',
+        html: `<p>এই ওয়েবসাইটটি সম্পূর্ণ মোবাইল অ্যাপ-লাইক (App Shell) অভিজ্ঞতায় তৈরি করা হয়েছে। আপনি ফন্ট সাইজ পরিবর্তন, থিম পরিবর্তন (Light / Soft Cream / Dark), বুকমার্ক সংরক্ষণ এবং প্রতিটি পেজে নিজস্ব নোট লিখতে পারবেন। আপনার সকল তথ্য ব্রাউজারের <code>localStorage</code>-এ অফলাইনে সংরক্ষিত থাকে।</p>`
+      },
+      {
+        id: 'page-003',
+        module: 'home',
+        category: 'সর্বশেষ পঠিত',
+        title: 'যেখান থেকে পড়া শেষ করেছিলেন',
+        darood: 'নিয়মিত দ্বীনি কিতাব অধ্যয়ন বরকতের কারণ।',
+        html: `<p>আপনার সর্বশেষ পঠিত পেজে সরাসরি ফিরে যেতে নিচের বাটনে ক্লিক করুন:</p><p><button class="pager-btn" onclick="resumeLastPage()">সর্বশেষ পাতায় ফিরে যান →</button></p>`
+      },
+      {
+        id: 'page-004',
+        module: 'home',
+        category: 'বুকমার্ক',
+        title: 'সংরক্ষিত বুকমার্কসমূহ',
+        darood: 'ভালো কথা সংরক্ষণ করা ও অন্যের নিকট পৌঁছানো উত্তম কাজ।',
+        special: 'bookmarks'
+      },
+      {
+        id: 'page-005',
+        module: 'home',
+        category: 'নোট ম্যানেজার',
+        title: 'আপনার ব্যক্তিগত নোটসমূহ',
+        darood: 'ইলম লিখে রাখার মাধ্যমে তা স্থায়ী হয়।',
+        special: 'notes'
+      },
+      {
+        id: 'page-006',
+        module: 'home',
+        category: 'সার্চ ও ফিল্টার',
+        title: 'সম্পূর্ণ কিতাবে অনুসন্ধান করুন',
+        darood: 'ইসলামের সঠিক জ্ঞান অনুসন্ধান করা প্রত্যেক মুসলমানের কর্তব্য।',
+        special: 'search'
+      },
+      {
+        id: 'page-007',
+        module: 'home',
+        category: 'সেটিংস ও অপশন',
+        title: 'রিডিং থিম ও ফন্ট সেটিংস',
+        darood: 'সহজ ও চোখের আরামদায়ক পরিবেশে অধ্যয়ন করুন।',
+        special: 'settings'
+      },
+      {
+        id: 'page-008',
+        module: 'home',
+        category: 'র‍্যান্ডম ভিউ',
+        title: 'র‍্যান্ডম মাদানী পাতা',
+        darood: 'প্রতিটি পাতায় রয়েছে ইলম ও সুন্নাতের আলো।',
+        html: `<p>নিচের বাটনে ক্লিক করে যেকোনো একটি পেজে চলে যান:</p><p><button class="pager-btn" onclick="openRandomPage()">🎲 নতুন পাতা খুলুন</button></p>`
+      },
+      {
+        id: 'page-009',
+        module: 'home',
+        category: 'প্রকাশনা তথ্য',
+        title: 'মূল উৎস ও প্রকাশনা',
+        darood: 'উপস্থাপনায়: মারকাযি মজলিশে শূরা (দা\'ওয়াতে ইসলামী)',
+        html: `<p><strong>মূল কিতাব:</strong> দা'ওয়াতে ইসলামীর পরিচিতি (৫২ পৃষ্ঠা)</p><p><strong>ওয়েবসাইট:</strong> www.dawateislami.net</p><p><strong>ইমেইল:</strong> bdmaktabatulmadina26@gmail.com | bdtarajim@gmail.com</p>`
+      },
+      {
+        id: 'page-010',
+        module: 'home',
+        category: 'সূচিপত্র',
+        title: 'সকল মডিউল ও অধ্যায়সমূহ',
+        darood: 'যেকোনো বিভাগে ক্লিক করে সরাসরি সেই অংশে যান।',
+        special: 'toc'
+      },
+      /* Module 02: সূচনা ও দরূদের ফযীলত (page-011 to page-028) */
+      {
+        id: 'page-011',
+        module: 'intro',
+        category: 'দরূদ শরীফের ফযীলত',
+        title: 'একবার দরূদে দশটি রহমত',
+        darood: 'صَلُّوا عَلَی الْحَبِیْب! صَلَّی اللّٰہُ تَعَالٰی عَلٰی مُحَمَّد',
+        html: `
+          <p>নবী করীম, রউফুর রহীম <span class="arabic-text">صَلَّی اللّٰہُ تَعَالٰی عَلَیْہِ وَاٰلِہٖ وَسَلَّم</span> ইরশাদ করেছেন:</p>
+          <div class="quote-box">“জিব্রাঈল <span class="arabic-text">عَلَیْہِ السَّلَام</span> আমাকে আরয করলো; আল্লাহ্ তাআলা ইরশাদ করেন: হে মুহাম্মদ! আপনি কি এই বিষয়ে সন্তুষ্ট নন যে, আপনার উম্মত আপনার উপর একবার দরূদ শরীফ প্রেরণ করবে, আর আমি এর জন্য দশটি রহমত প্রেরণ করবো এবং আপনার উম্মতের মধ্যে কেউ একবার সালাম প্রেরণ করবে আর আমি তার জন্য দশটি সালাম প্রেরণ করবো।”<br><em>(মিশকাতুল মাসাবীহ্, ১ম খন্ড, ১৮৯ পৃষ্ঠা, হাদীস- ৯২৮)</em></div>
+        `
+      },
+      {
+        id: 'page-012',
+        module: 'intro',
+        category: 'দরূদ শরীফের ফযীলত',
+        title: 'বরকত ও মঙ্গল লাভের উপায়',
+        darood: 'মাতালিউল মুসাররাত',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “প্রতিটি উদ্দেশ্য সম্বলিত কাজ, যা দরূদ শরীফ ও যিকির ছাড়াই আরম্ভ করা হয়, তা বরকত ও মঙ্গল শূণ্য হয়ে থাকে।” <em>(মাতালিউল মুসাররাত)</em></p>`
+      },
+      {
+        id: 'page-013',
+        module: 'intro',
+        category: 'দা\'ওয়াতে ইসলামীর প্রয়োজনীয়তা',
+        title: 'সূরা আলে ইমরান: আয়াত ১০৪',
+        darood: '৪র্থ পারা, সূরা আলে ইমরান, ১০৪ নং আয়াত',
+        html: `
+          <div class="arabic-block">وَلْتَكُنْ مِّنْكُمْ اُمَّةٌ یَّدْعُوْنَ اِلَی الْخَیْرِ وَیَاْمُرُوْنَ بِالْمَعْرُوْفِ وَیَنْہَوْنَ عَنِ الْمُنْكَرِ وَاُولٰٓئِكَ ہُمُ الْمُفْلِحُوْنَ</div>
+          <p><strong>কানযুল ঈমান থেকে অনুবাদ:</strong> এবং তোমাদের মধ্যে একটি দল এমন হওয়া চাই, যারা ভালো কাজের দিকে আহ্বান করবে, ভালো কাজের নির্দেশ দিবে এবং মন্দ বিষয় থেকে নিষেধ করবে, আর এসব লোকই লক্ষ্যস্থলে পৌঁছেছে।</p>
+        `
+      },
+      {
+        id: 'page-014',
+        module: 'intro',
+        category: 'দা\'ওয়াতে ইসলামীর প্রয়োজনীয়তা',
+        title: 'তাফসীরে নঈমীর ব্যাখ্যা',
+        darood: 'তাফসীরে নঈমী, ৪র্থ খন্ড, পৃষ্ঠা ৭২',
+        html: `<p>হাকীমুল উম্মত হযরত মুফতি আহমদ ইয়ার খান <span class="arabic-text">رَحْمَۃُ اللّٰہِ تَعَالٰی عَلَیْہ</span> লিখেন: “হে মুসলমানগণ! তোমাদের সবাইকে এমন জামায়াত হওয়া উচিৎ অথবা এমন দল গঠন করা কিংবা এমনভাবে সঙ্গবদ্ধ হয়ে থাকা যারা সমস্ত পথহারা মানুষদেরকে উত্তম কাজের (সৎকাজের) দাওয়াত দেয়—কাফিরদেরকে ঈমানের, ফাসিকদের তাকওয়ার, উদাসীনদেরকে চেতনার, মূর্খদের জ্ঞান ও মারিফাতের, ঘুমন্তদেরকে জাগ্রত হওয়ার এবং ভালো কথা, উত্তম আক্বীদা ও উত্তম আমলের আদেশ দিবে এবং মন্দ বিষয় থেকে বাধা প্রদান করবে।”</p>`
+      },
+      {
+        id: 'page-015',
+        module: 'intro',
+        category: 'সৎকাজের আদেশ',
+        title: 'ছোট বড় সবাই মুবাল্লিগ',
+        darood: 'সহীহ্ বুখারী, ২য় খন্ড, ৪৬২ পৃষ্ঠা, হাদীস- ৩৪৬১',
+        html: `<p>মুফতি সাহেব আরও বলেন: “সকল মুসলমান মুবাল্লিগ। সকলের উপর ফরয হচ্ছে, লোকদের সৎ কাজের আদেশ দেয়া এবং অসৎ কাজ থেকে বাধা প্রদান করা।” মোটকথা যে ব্যক্তি যতটুকুই জানে তা অপর ইসলামী ভাইয়ের নিকট পৌঁছাবে।</p><div class="arabic-block">بَلِّغُوْا عَنِّیْ وَلَوْ اٰیَۃً</div>`
+      },
+      {
+        id: 'page-016',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: সারাদিনে ৫০ বার',
+        darood: 'আল কওলুল বদী',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “যে ব্যক্তি আমার উপর সারাদিনে ৫০ বার দরূদ শরীফ পড়ে, আমি কিয়ামতের দিন তার সাথে মুসাফাহা করবো।” <em>(আল কওলুল বদী)</em></p>`
+      },
+      {
+        id: 'page-017',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: ভুলে যাওয়া স্মরণ হওয়া',
+        darood: 'সা\'য়াদাতুদ দা\'রাঈন',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “যখন তোমরা কোন কিছু ভুলে যাও, তবে আমার উপর দরূদ শরীফ পড়ো <strong>إِنْ شَاءَ اللهُ عَزَّوَجَلَّ</strong> স্মরণে এসে যাবে।” <em>(সা'য়াদাতুদ দা'রাঈন)</em></p>`
+      },
+      {
+        id: 'page-018',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: নাক ধুলামলিন হওয়া',
+        darood: 'হাকিম',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “ঐ ব্যক্তির নাক ধুলামলিন হোক, যার নিকট আমার আলোচনা হলো আর সে আমার উপর দরূদ শরীফ পড়লো না।” <em>(হাকিম)</em></p>`
+      },
+      {
+        id: 'page-019',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: দরূদ না পড়া জুলুম',
+        darood: 'আব্দুর রাজ্জাক',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “যার নিকট আমার আলোচনা হলো এবং সে আমার উপর দরূদ শরীফ পড়লো না, সে জুলুম করলো।” <em>(আব্দুর রাজ্জাক)</em></p>`
+      },
+      {
+        id: 'page-020',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: জুমার দিন ২০০ বার',
+        darood: 'কানযুল উম্মাল',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “যে ব্যক্তি আমার উপর জুমার দিন ২০০ বার দরূদ শরীফ পড়ে, তার ২০০ বছরের গুনাহ ক্ষমা হয়ে যাবে।” <em>(কানযুল উম্মাল)</em></p>`
+      },
+      {
+        id: 'page-021',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: জুমার দিন সুপারিশ',
+        darood: 'কানযুল উম্মাল',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “যে ব্যক্তি জুমার দিন আমার উপর দরূদ শরীফ পড়বে কিয়ামতের দিন আমি তার জন্য সুপারিশ করবো।” <em>(কানযুল উম্মাল)</em></p>`
+      },
+      {
+        id: 'page-022',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: গুনাহের মাগফিরাত',
+        darood: 'জামে সগীর',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “আমার প্রতি অধিকহারে দরূদ শরীফ পাঠ করো, নিশ্চয় আমার প্রতি তোমাদের দরূদ শরীফ পাঠ, তোমাদের গুনাহের জন্য মাগফিরাত স্বরূপ।” <em>(জামে সগীর)</em></p>`
+      },
+      {
+        id: 'page-023',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: কিতাবে দরূদ লেখা',
+        darood: 'তাবারানী',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “যে ব্যক্তি কিতাবে আমার উপর দরূদ শরীফ লিখে, যতক্ষণ পর্যন্ত আমার নাম তাতে থাকবে, ফিরিশতারা তার জন্য ক্ষমা চাইতে থাকবে।” <em>(তাবারানী)</em></p>`
+      },
+      {
+        id: 'page-024',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: জান্নাতের রাস্তা',
+        darood: 'তাবারানী',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “যে ব্যক্তি আমার উপর দরূদ শরীফ পাঠ করা ভুলে গেলো, সে জান্নাতের রাস্তা ভুলে গেলো।” <em>(তাবারানী)</em></p>`
+      },
+      {
+        id: 'page-025',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: পবিত্রতা',
+        darood: 'আবু ইয়ালা',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “আমার উপর অধিক হারে দরূদে পাক পাঠ করো, নিঃসন্দেহে এটা তোমাদের জন্য পবিত্রতা।” <em>(আবু ইয়ালা)</em></p>`
+      },
+      {
+        id: 'page-026',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: কিয়ামতের দিন নিকটতম',
+        darood: 'তিরমিযী ও কানযুল উম্মাল',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “কিয়ামতের দিন আমার নিকটতম ব্যক্তি সেই হবে, যে দুনিয়ায় আমার উপর বেশী পরিমাণে দরূদ শরীফ পড়েছে।” <em>(তিরমিযী ও কানযুল উম্মাল)</em></p>`
+      },
+      {
+        id: 'page-027',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: সবচেয়ে কৃপণ ব্যক্তি',
+        darood: 'আত্ তারগীব ওয়াত্ তারহীব',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “যে ব্যক্তির নিকট আমার আলোচনা হলো আর সে আমার উপর দরূদ শরীফ পাঠ করলো না, তবে সে মানুষের মধ্যে সবচেয়ে কৃপণ ব্যক্তি।” <em>(আত্ তারগীব ওয়াত্ তারহীব)</em></p>`
+      },
+      {
+        id: 'page-028',
+        module: 'intro',
+        category: 'দরূদ কার্ড',
+        title: 'দরূদ হাদিস: সকালে ও সন্ধ্যায় ১০ বার',
+        darood: 'মাজমাউয যাওয়ায়েদ',
+        html: `<p>রাসূলুল্লাহ্ ইরশাদ করেছেন: “যে ব্যক্তি আমার উপর প্রতিদিন সকালে দশবার ও সন্ধ্যায় দশবার দরূদ শরীফ পাঠ করে, তার জন্য কিয়ামতের দিন আমার সুপারিশ নসীব হবে।” <em>(মাজমাউয যাওয়ায়েদ)</em></p>`
+      },
+      /* Module 03 start: page-029 to page-030 */
+      {
+        id: 'page-029',
+        module: 'global',
+        category: 'সূচনা ও ইতিহাস',
+        title: 'দা\'ওয়াতে ইসলামীর সূচনা (১৯৮১)',
+        darood: 'যিলকা\'দুল হারাম ১৪০১ হিজরী / সেপ্টেম্বর ১৯৮১ খ্রীষ্টাব্দ',
+        html: `<p>শায়খে তরীকত আমীরে আহলে সুন্নাত, হযরত আল্লামা মাওলানা আবু বিলাল মুহাম্মদ ইলইয়াস আত্তার কাদেরী রযবী যিয়ায়ী <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> কয়েকজন আপন শুভাকাঙ্ক্ষীদের নিয়ে যিলকা'দুল হারাম ১৪০১ হিজরী মোতাবেক সেপ্টেম্বর ১৯৮১ খ্রীষ্টাব্দে বাবুল মদীনা করাচীতে তবলীগে কুরআন ও সুন্নাতের বিশ্বব্যাপী অরাজনৈতিক সংগঠন “দা'ওয়াতে ইসলামী”র মাদানী কাজ শুরু করেন।</p>`
+      },
+      {
+        id: 'page-030',
+        module: 'global',
+        category: 'মাদানী পরিবর্তন',
+        title: 'লাখো মানুষের জীবনে পরিবর্তন',
+        darood: 'তাকওয়া, ইখলাস ও সুন্নাতের অনুসরণ',
+        html: `<p>এই মাদানী সংগঠনের মাধ্যমে লাখো মুসলমান বিশেষত নওজোয়ান ইসলামী ভাই ও বোনদের জীবনে মাদানী পরিবর্তন এসেছে: বেনামাযী শুধু নামাযী নয় বরং মসজিদের ইমাম হয়ে গেছেন, মা-বাবার অবাধ্য সন্তান শিষ্টাচারী হয়ে গেছেন, এবং অহেতুক আনন্দ ভ্রমণকারীগণ আশিকানে রাসূলের সাথে মাদানী কাফেলায় সফরকারী হয়ে গেছেন।</p>`
+      }
+    ];
+
+    /* =====================================================================
+       RENDER ENGINE & ROUTER
+    ===================================================================== */
+    const viewport = document.getElementById('viewport');
+    const sidebarNav = document.getElementById('sidebarNav');
+    const topbarTitle = document.getElementById('topbarTitle');
+    const progressFill = document.getElementById('progressFill');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(STORAGE_KEYS.theme, theme);
+      const icons = { light: '☀️', cream: '📜', dark: '🌙' };
+      document.getElementById('themeBtn').textContent = icons[theme] || '☀️';
+    }
+
+    function applyFontSize(size) {
+      state.fontSize = Math.max(14, Math.min(26, size));
+      document.documentElement.style.setProperty('--reader-size', state.fontSize + 'px');
+      localStorage.setItem(STORAGE_KEYS.fontSize, String(state.fontSize));
+    }
+
+    function renderSidebar() {
+      sidebarNav.innerHTML = `<div class="nav-group-label">মডিউল ও অধ্যায়সমূহ</div>` +
+        MODULES.map(m => `
+          <button class="nav-btn" data-start="${m.start}" onclick="navigate('${m.start}')">
+            <span>${m.label}</span>
+            <span class="nav-badge">${m.count}</span>
+          </button>
+        `).join('');
+    }
+
+    function updateActiveNav(pageId, moduleId) {
+      document.querySelectorAll('.bnav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.route === pageId);
+      });
+      document.querySelectorAll('#sidebarNav .nav-btn').forEach(btn => {
+        const mod = MODULES.find(m => m.start === btn.dataset.start);
+        btn.classList.toggle('active', mod && mod.id === moduleId);
+      });
+    }
+
+    function renderSpecial(type) {
+      if (type === 'bookmarks') {
+        if (!state.bookmarks.length) return `<p>এখনো কোনো পেজ বুকমার্ক করা হয়নি। যেকোনো পেজ পড়ার সময় "বুকমার্ক" বাটনে ক্লিক করুন।</p>`;
+        return `<div class="grid-cards">` + state.bookmarks.map(id => {
+          const p = window.PAGES.find(x => x.id === id);
+          return p ? `<div class="mini-card" onclick="navigate('${p.id}')"><h4>${p.title}</h4><p>${p.category}</p></div>` : '';
+        }).join('') + `</div>`;
+      }
+      if (type === 'notes') {
+        const keys = Object.keys(state.notes).filter(k => state.notes[k].trim());
+        if (!keys.length) return `<p>এখনো কোনো ব্যক্তিগত নোট লেখা হয়নি। প্রতিটি পেজের নিচে নোট লেখার অপশন পাবেন।</p>`;
+        return `<div class="grid-cards">` + keys.map(id => {
+          const p = window.PAGES.find(x => x.id === id);
+          return p ? `<div class="mini-card" onclick="navigate('${p.id}')"><h4>${p.title}</h4><p>${state.notes[id].slice(0, 70)}...</p></div>` : '';
+        }).join('') + `</div>`;
+      }
+      if (type === 'search') {
+        return `
+          <input type="text" class="search-input" id="searchBox" placeholder="যেকোনো বিষয়, ঘটনা, বিভাগ বা শব্দ লিখুন..." oninput="runSearch(this.value)" />
+          <div id="searchResults" class="grid-cards"></div>
+        `;
+      }
+      if (type === 'settings') {
+        return `
+          <div class="grid-cards">
+            <div class="mini-card" onclick="applyTheme('light'); showToast('Light থিম চালু হয়েছে')"><h4>☀️ Light / Emerald</h4><p>পরিচ্ছন্ন ও উজ্জ্বল থিম</p></div>
+            <div class="mini-card" onclick="applyTheme('cream'); showToast('Soft Cream থিম চালু হয়েছে')"><h4>📜 Soft Cream</h4><p>চোখের আরামদায়ক কাগজের থিম</p></div>
+            <div class="mini-card" onclick="applyTheme('dark'); showToast('Dark থিম চালু হয়েছে')"><h4>🌙 Dark Mode</h4><p>রাতের পড়ার জন্য ডার্ক থিম</p></div>
+          </div>
+          <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="pager-btn" onclick="applyFontSize(state.fontSize - 1)">ফন্ট ছোট (A-)</button>
+            <button class="pager-btn" onclick="applyFontSize(state.fontSize + 1)">ফন্ট বড় (A+)</button>
+          </div>
+        `;
+      }
+      if (type === 'toc') {
+        return `<div class="grid-cards">` + MODULES.map(m => `
+          <div class="mini-card" onclick="navigate('${m.start}')">
+            <h4>${m.label}</h4>
+            <p>${m.count}টি পেজ/ভিউ • শুরু: ${m.start}</p>
+          </div>
+        `).join('') + `</div>`;
+      }
+      return '';
+    }
+
+    window.runSearch = function(q) {
+      const box = document.getElementById('searchResults');
+      if (!box) return;
+      const term = (q || '').trim().toLowerCase();
+      const hits = term ? window.PAGES.filter(p =>
+        (p.title + ' ' + p.category + ' ' + (p.html || '')).toLowerCase().includes(term)
+      ) : window.PAGES.slice(0, 12);
+      box.innerHTML = hits.length
+        ? hits.map(p => `<div class="mini-card" onclick="navigate('${p.id}')"><h4>${p.title}</h4><p>${p.category}</p></div>`).join('')
+        : `<p>কোনো ফলাফল পাওয়া যায়নি।</p>`;
+    };
+
+    function renderPage(id) {
+      let idx = window.PAGES.findIndex(p => p.id === id);
+      if (idx === -1) idx = 0;
+      const page = window.PAGES[idx];
+      state.currentId = page.id;
+      localStorage.setItem(STORAGE_KEYS.lastPage, page.id);
+
+      const total = window.PAGES.length;
+      const pct = Math.round(((idx + 1) / total) * 100);
+      progressFill.style.width = pct + '%';
+      topbarTitle.textContent = page.title;
+      updateActiveNav(page.id, page.module);
+
+      const isSaved = state.bookmarks.includes(page.id);
+      const noteVal = state.notes[page.id] || '';
+      const prevId = idx > 0 ? window.PAGES[idx - 1].id : null;
+      const nextId = idx < total - 1 ? window.PAGES[idx + 1].id : null;
+
+      viewport.innerHTML = `
+        <article class="page-card">
+          <div class="meta-row">
+            <span class="cat-pill">${page.category}</span>
+            <span class="page-counter">Page ${idx + 1} of ${total}</span>
+          </div>
+          <h2 class="page-heading">${page.title}</h2>
+          ${page.darood ? `<div class="darood-strip"><strong>দরূদ / উৎস:</strong> ${page.darood}</div>` : ''}
+          <div class="page-body">
+            ${page.special ? renderSpecial(page.special) : page.html}
+          </div>
+
+          <div class="reader-toolbar">
+            <button class="icon-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark('${page.id}')">${isSaved ? '★ সংরক্ষিত' : '☆ বুকমার্ক'}</button>
+            <button class="icon-btn" onclick="copyCurrentPage()">📋 কপি</button>
+            <button class="icon-btn" onclick="shareCurrentPage()">🔗 শেয়ার</button>
+          </div>
+
+          <div class="note-box">
+            <label for="pageNote">এই পেজ সম্পর্কে আপনার ব্যক্তিগত নোট (অফলাইনে সেভ হবে):</label>
+            <textarea id="pageNote" placeholder="এখানে আপনার নোট লিখুন..." oninput="saveNote('${page.id}', this.value)">${noteVal}</textarea>
+          </div>
+        </article>
+
+        <div class="pager">
+          <button class="pager-btn" ${prevId ? `onclick="navigate('${prevId}')"` : 'disabled'}>← পূর্ববর্তী পাতা</button>
+          <button class="pager-btn" ${nextId ? `onclick="navigate('${nextId}')"` : 'disabled'}>পরবর্তী পাতা →</button>
+        </div>
+      `;
+
+      if (page.special === 'search') window.runSearch('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    window.navigate = function(id) {
+      window.location.hash = '/' + id;
+    };
+
+    window.resumeLastPage = function() {
+      const last = localStorage.getItem(STORAGE_KEYS.lastPage) || 'page-011';
+      navigate(last);
+    };
+
+    window.openRandomPage = function() {
+      const p = window.PAGES[Math.floor(Math.random() * window.PAGES.length)];
+      navigate(p.id);
+    };
+
+    window.toggleBookmark = function(id) {
+      const i = state.bookmarks.indexOf(id);
+      if (i > -1) { state.bookmarks.splice(i, 1); showToast('বুকমার্ক সরানো হয়েছে'); }
+      else { state.bookmarks.push(id); showToast('বুকমার্ক সংরক্ষিত হয়েছে'); }
+      localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(state.bookmarks));
+      renderPage(id);
+    };
+
+    window.saveNote = function(id, val) {
+      state.notes[id] = val;
+      localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(state.notes));
+    };
+
+    window.copyCurrentPage = function() {
+      const p = window.PAGES.find(x => x.id === state.currentId);
+      if (!p) return;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = p.html || '';
+      navigator.clipboard?.writeText(p.title + '\n\n' + tmp.innerText);
+      showToast('টেক্সট কপি হয়েছে');
+    };
+
+    window.shareCurrentPage = function() {
+      const url = window.location.href;
+      if (navigator.share) navigator.share({ title: topbarTitle.textContent, url });
+      else { navigator.clipboard?.writeText(url); showToast('লিঙ্ক কপি হয়েছে'); }
+    };
+
+    // Controls
+    document.getElementById('menuToggle').onclick = () => document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('fontInc').onclick = () => applyFontSize(state.fontSize + 1);
+    document.getElementById('fontDec').onclick = () => applyFontSize(state.fontSize - 1);
+    document.getElementById('randomBtn').onclick = () => openRandomPage();
+    document.getElementById('themeBtn').onclick = () => {
+      const next = state.theme === 'light' ? 'cream' : state.theme === 'cream' ? 'dark' : 'light';
+      applyTheme(next);
+    };
+    document.querySelectorAll('.bnav-item').forEach(btn => {
+      btn.onclick = () => navigate(btn.dataset.route);
+    });
+
+    window.addEventListener('hashchange', () => {
+      const id = (window.location.hash || '#/page-001').replace('#/', '');
+      renderPage(id);
+    });
+
+    // Init
+    applyTheme(state.theme);
+    applyFontSize(state.fontSize);
+    renderSidebar();
+  </script>
+
+  <!-- Part 2: Modules 03 to 08 (page-031 to page-108) -->
+  <script>
+    window.PAGES.push(
+      /* =====================================================================
+         MODULE 03 CONTINUATION: সূচনা ও বিশ্বব্যাপী বিস্তার (page-031 to page-042)
+      ===================================================================== */
+      {
+        id: 'page-031',
+        module: 'global',
+        category: 'মাদানী পরিবর্তন',
+        title: 'দ্বীনি কিতাব ও আখিরাতের চিন্তা',
+        darood: 'মাকতাবাতুল মদীনা প্রকাশিত কিতাব ও রিসালা অধ্যয়ন',
+        html: `<p>অশ্লীল পুস্তকাদী ও অহেতুক ম্যাগাজিনের আগ্রহীগণ ওলামায়ে আহলে সুন্নাতের রিসালা ও অন্যান্য দ্বীনী কিতাবাদী অধ্যয়নে ব্যস্ত হয়ে গেছেন, ইউরোপীয় দেশের রঙিন স্বপ্নদ্রষ্টাগণ কা'বা শরীফ ও সবুজ গম্বুজের যিয়ারতের জন্য ব্যাকুল হয়ে গেছেন, এবং দুনিয়ার অহেতুক পেরেশানিতে জর্জরিতদের আখিরাতের মাদানী চিন্তা নসীব হয়েছে।</p><p>আরও জানার জন্য আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> এর পরিচিতি (মাকতাবাতুল মদীনা কর্তৃক প্রকাশিত) কিতাব অধ্যয়ন করুন।</p>`
+      },
+      {
+        id: 'page-032',
+        module: 'global',
+        category: 'আখিরাতের লক্ষ্য',
+        title: 'নিজের ও সারা দুনিয়ার সংশোধনের চেষ্টা',
+        darood: 'إِنْ شَاءَ اللهُ عَزَّ وَجَلَّ',
+        html: `<p>শুধুই দুনিয়াবী সম্পদ অর্জনই জীবনের লক্ষ্যবস্তু স্থিরকারী ব্যক্তিরা এই উদ্দেশ্যকে আপন করে নিলেন যে, “আমাকে নিজের এবং সারা দুনিয়ার মানুষের সংশোধনের চেষ্টা করতে হবে।” <strong>(إِنْ شَاءَ اللهُ عَزَّ وَجَلَّ)</strong></p>`
+      },
+      {
+        id: 'page-033',
+        module: 'global',
+        category: 'বিশ্বব্যাপী বিস্তার',
+        title: 'দা\'ওয়াতে ইসলামী প্রায় ২০০টি দেশে',
+        darood: 'الْحَمْدُ لِلّٰہِ عَلٰی اِحْسَانِہٖ',
+        html: `<p>বাবুল মদীনা করাচী থেকে শুরু হওয়া মাদানী সংগঠন দা'ওয়াতে ইসলামীর মাদানী বার্তা বাবুল ইসলাম (সিন্ধু প্রদেশ), পাঞ্জাব, খাইবার পাখতুন খাঁ, কাশ্মির, বেলুচিস্থান পেরিয়ে দেশের বাইরে ভারত, বাংলাদেশ, আরব আমিরাত, শ্রীলংকা, বৃটেন, অস্ট্রেলিয়া, কোরিয়া, দক্ষিণ আফ্রিকা পর্যন্ত এমনকি (বর্তমানে) পৃথিবীর প্রায় <strong>২০০টি দেশে</strong> পৌঁছে গেছে।</p>`
+      },
+      {
+        id: 'page-034',
+        module: 'global',
+        category: 'বিভাগ ও ইজতিমা',
+        title: '১০৩টিরও বেশি বিভাগ ও সাপ্তাহিক ইজতিমা',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর জুমার দিন ২০০ বার দরূদ শরীফ পড়ে, তার ২০০ বছরের গুনাহ ক্ষমা হয়ে যাবে।” (কানযুল উম্মাল)',
+        html: `<p><strong>الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ</strong> আজ (অর্থাৎ ১৪৩৭ হিজরী) দা'ওয়াতে ইসলামী <strong>১০৩টিরও বেশি বিভাগ</strong> সুন্নাতের কাজে ব্যস্ত রয়েছে। সারা দুনিয়ার হাজারো স্থানে সাপ্তাহিক সুন্নাতে ভরা ইজতিমা হচ্ছে এবং সুন্নাত প্রশিক্ষণের মাদানী কাফেলার মুবাল্লিগগণ উম্মতের সংশোধনে নিয়োজিত।</p>`
+      },
+      {
+        id: 'page-035',
+        module: 'global',
+        category: 'অমুসলিমদের মাঝে তবলীগ',
+        title: 'ইনফিরাদী কৌশিশ ও নেকীর দাওয়াত',
+        darood: 'হাদিস: “যে ব্যক্তি জুমার দিন আমার উপর দরূদ শরীফ পড়বে কিয়ামতের দিন আমি তার জন্য সুপারিশ করবো।” (কানযুল উম্মাল)',
+        html: `<p>শায়খে তরীকত, আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> সৌহার্দ্যপূর্ণ ইনফিরাদী কৌশিশের মাধ্যমে হাজারো ইসলামী ভাইকে প্রশিক্ষণ দিয়েছেন। লাখো বেআমল মুসলমান নামাযী ও সুন্নাতের অনুসারী হওয়ার পাশাপাশি বিভিন্ন দেশে অমুসলিমরাও মুবাল্লিগে দা'ওয়াতে ইসলামীর হাতে হাত রেখে ইসলামের ছায়াতলে আসছেন।</p>`
+      },
+      {
+        id: 'page-036',
+        module: 'global',
+        category: 'মাদানী বাহার',
+        title: 'অমুসলিমের ইসলাম গ্রহণ (কলম্বো সফর)',
+        darood: 'ফয়যানে সুন্নাত, খাবারের আদব অধ্যায়, ১ম খন্ড, ২৬১ পৃষ্ঠা',
+        html: `<p>দা'ওয়াতে ইসলামীর আন্তর্জাতিক মাদানী মারকায ফয়যানে মদীনা (বাবুল মদীনা করাচী) থেকে আশিকানে রাসূলের ৯২ দিনের একটি মাদানী কাফেলা কলম্বোর সফরে ছিল। “ইরো” জেলায় ৩০ দিনের মাদানী কাফেলার সফরে যাত্রার দিন এক ইসলামী ভাই আমীরে কাফেলার কাছে এক অমুসলিম যুবককে নিয়ে উপস্থিত হলেন।</p>`
+      },
+      {
+        id: 'page-037',
+        module: 'global',
+        category: 'মাদানী বাহার',
+        title: 'প্রায় এক ঘন্টার ইনফিরাদী কৌশিশ',
+        darood: 'آمِیْن بِجَاہِ النَّبِیِّ الْاَمِیْن صَلَّی اللّٰہُ تَعَالٰی عَلَیْہِ وَاٰلِہٖ وَسَلَّم',
+        html: `<p>আমীরে কাফেলা প্রিয় নবী <span class="arabic-text">صَلَّی اللّٰہُ تَعَالٰی عَلَیْہِ وَاٰلِہٖ وَسَلَّم</span> এর উন্নত চরিত্র সম্পর্কে কিছু সুবাসিত মাদানী ফুল উপস্থাপন করে তাকে ইসলাম গ্রহণের দাওয়াত দিলেন। তার প্রশ্নের উত্তর দেওয়া হলো এবং প্রায় এক ঘন্টার ইনফিরাদী কৌশিশের পর সেই অমুসলিম যুবক মুসলমান হয়ে গেলেন।</p>`
+      },
+      {
+        id: 'page-038',
+        module: 'global',
+        category: 'মাদানী বাহার',
+        title: 'নূরানী চেহারা দেখে মুসলমান হয়ে গেল (দক্ষিণ আফ্রিকা)',
+        darood: '১৪২৫ হিজরী (২০০৫ খ্রীষ্টাব্দ)',
+        html: `<p>১৪২৫ হিজরী (২০০৫ খ্রীষ্টাব্দে) দা'ওয়াতে ইসলামীর মারকাযী মজলিশে শূরার নিগরান এবং বহির্বিশ্ব মজলিশের কিছু সদস্যের মাদানী কাফেলা বাবুল মদীনা (করাচী) থেকে দক্ষিণ আফ্রিকা পৌঁছল। ফয়যানে মদীনা তৈরির জন্য একটি জায়গা দেখতে গিয়ে তারা স্থানীয় ইসলামী ভাইদের সাথে সাক্ষাৎ করেন।</p>`
+      },
+      {
+        id: 'page-039',
+        module: 'global',
+        category: 'মাদানী বাহার',
+        title: 'যিকির ও ইমামার প্রভাবে ইসলাম গ্রহণ',
+        darood: 'ফয়যানে সুন্নাত, খাবারের আদব অধ্যায়, ১ম খন্ড, ৩০৬ পৃষ্ঠা',
+        html: `<p>ঐ জায়গার অমুসলিম মালিক ইমামা ও দাড়িওয়ালা সুন্দর নূরানী চেহারার আশিকানে রাসূলের সংস্পর্শে এবং “আল্লাহ্ আল্লাহ্” যিকিরের শ্লোগানে আত্মহারা হয়ে সামনে এসে নিগরানে শূরাকে বললেন: “আমাকে মুসলমান করে নিন।” তাকে খ্রীষ্টান ধর্ম থেকে তাওবা করিয়ে কলেমা শরীফ পড়িয়ে মুসলমান বানানো হলো।</p>`
+      },
+      {
+        id: 'page-040',
+        module: 'global',
+        category: 'কিতাব নির্দেশিকা',
+        title: 'মাদানী কাফেলার আরও বাহার জানার কিতাব',
+        darood: 'صَلُّوا عَلَی الْحَبِیْب! صَلَّی اللّٰہُ تَعَالٰی عَلٰی مُحَمَّد',
+        html: `<p>মাদানী কাফেলার আরও অসংখ্য বাহার ও অন্যান্য অনেক কিছু জানতে <strong>“ফয়যানে সুন্নাত, ১ম খন্ড”</strong> এবং <strong>“দা'ওয়াতে ইসলামীর মাদানী বাহার”</strong> কিতাব দুটি মাকতাবাতুল মদীনার যেকোনো শাখা থেকে হাদিয়ার বিনিময়ে সংগ্রহ করে নিন।</p>`
+      },
+      {
+        id: 'page-041',
+        module: 'global',
+        category: 'বিশ্বব্যাপী দাওয়াত',
+        title: 'সাহাবা ও আউলিয়ার বরকত',
+        darood: 'رَضِیَ اللّٰہُ تَعَالٰی عَنْہُمْ وَرَحِمَہُمُ السَّلَام',
+        html: `<p>আল্লাহ্ তাআলার দয়া, প্রিয় মুস্তফা <span class="arabic-text">صَلَّی اللّٰہُ تَعَالٰی عَلَیْہِ وَاٰلِہٖ وَسَلَّم</span> এর অনুগ্রহ, সাহাবায়ে কিরাম ও আউলিয়ায়ে কিরামের বরকত এবং ওলামা ও মাশায়েখদের মমতায় দা'ওয়াতে ইসলামীর নেকীর দাওয়াত বিশ্বব্যাপী ছড়িয়ে পড়ছে।</p>`
+      },
+      {
+        id: 'page-042',
+        module: 'global',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ০৩ সারসংক্ষেপ: বিশ্বব্যাপী বিস্তার',
+        darood: 'বাবুল মদীনা করাচী থেকে প্রায় ২০০ দেশ',
+        html: `<p>১৯৮১ সালে সূচিত হয়ে দা'ওয়াতে ইসলামী আজ ১০৩টিরও বেশি বিভাগ, সাপ্তাহিক ইজতিমা এবং মাদানী কাফেলার মাধ্যমে দেশ-বিদেশে কুরআন ও সুন্নাতের দাওয়াত পৌঁছে দিচ্ছে।</p>`
+      },
+
+      /* =====================================================================
+         MODULE 04: মাদানী কাফেলা, মাদানী তরবিয়্যত গাহ্ ও ইজতিমায়ি ইতিকাফ (page-043 to page-056)
+      ===================================================================== */
+      {
+        id: 'page-043',
+        module: 'qafila',
+        category: 'মাদানী কাফেলা',
+        title: 'সূচনালগ্নে আমীরে আহলে সুন্নাতের সফর',
+        darood: 'হাদিস: “আমার প্রতি অধিকহারে দরূদ শরীফ পাঠ করো...” (জামে সগীর)',
+        html: `<p>দা'ওয়াতে ইসলামীর সূচনাতেই শায়খে তরীকত, আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> বুযুর্গানে দ্বীনের অনুসরণে আল্লাহ্র রাস্তায় সফর করতেন। প্রতিদিন অনেক সময় একাধিকবার বয়ান করতেন এবং বাসে, ট্রেনে সফর করে মসজিদে মসজিদে, গ্রামে গ্রামে, শহরে শহরে যেতেন।</p>`
+      },
+      {
+        id: 'page-044',
+        module: 'qafila',
+        category: 'মাদানী কাফেলা',
+        title: 'সাদাসিধা জীবন ও আত্মনির্ভরতা',
+        darood: 'বাবুল মদীনা (করাচী)',
+        html: `<p>বাবুল মদীনা (করাচীতে) অধিকাংশ সময় খাবারের টিফিন সাথে থাকতো; এমনকি স্বাভাবিকভাবে লবনের পাত্র ও পানির পাত্র পর্যন্ত সাথে রাখতেন যেন কারো কাছ থেকে চাইতে না হয়। শুরুতে ঘরে ফেরার সময় বাস থেকে অর্ধপথে নামিয়ে দিলে রিক্সা বা ট্যাক্সির ভাড়া না থাকায় মাঝরাতে পাঁচ বা ছয় কিলোমিটার রাস্তা পায়ে হেঁটে বাসায় ফিরতেন।</p>`
+      },
+      {
+        id: 'page-045',
+        module: 'qafila',
+        category: 'মাদানী কাফেলা',
+        title: 'অসুস্থদের সেবা ও জানাযায় শরীক হওয়া',
+        darood: 'হাদিস: “যে ব্যক্তি কিতাবে আমার উপর দরূদ শরীফ লিখে...” (তাবারানী)',
+        html: `<p>নেকীর দাওয়াত দেওয়ার পাশাপাশি আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> অসুস্থদের সেবা-শুশ্রূষা করতেন, দূরে বা কাছে জানাযার নামাযে শরীক হতেন এবং সুখে-দুঃখে মুসলমানদের মনতুষ্টি করতেন।</p>`
+      },
+      {
+        id: 'page-046',
+        module: 'qafila',
+        category: 'মাদানী কাফেলা',
+        title: 'সফরের মেয়াদ ও বিশ্বব্যাপী বিস্তৃতি',
+        darood: '৩ দিন, ১২ দিন, ৩০ দিন, ১২ মাস ও ২৬ মাস',
+        html: `<p>এই ধারাবাহিকতা বৃদ্ধি পেয়ে আশিকানে রাসূলের সুন্নাত প্রশিক্ষণের অসংখ্য মাদানী কাফেলা দেশ থেকে দেশে, শহর থেকে শহরে, গ্রামে-গঞ্জে <strong>৩ দিনের, ১২ দিনের, ৩০ দিনের বরং ১২ মাস ও ২৬ মাসের</strong> জন্য সফর করে ইলমে দ্বীন ও সুন্নাতের সুবাস ছড়াচ্ছে।</p>`
+      },
+      {
+        id: 'page-047',
+        module: 'qafila',
+        category: 'মাদানী তরবিয়্যত গাহ্',
+        title: 'মাদানী তরবিয়্যত গাহ্ (প্রশিক্ষণ কেন্দ্র)',
+        darood: 'হাদিস: “যার নিকট আমার আলোচনা হলো এবং সে দরূদ পড়লো না...” (আব্দুর রাজ্জাক)',
+        html: `<p>আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> এর আকাঙ্ক্ষাকে সম্মান প্রদর্শন করে নেকীর দাওয়াত কার্যকরভাবে প্রসারের জন্য বিভিন্ন স্থানে <strong>মাদানী তরবিয়্যত গাহ্ (প্রশিক্ষণ কেন্দ্র)</strong> প্রতিষ্ঠা করা হয়েছে।</p>`
+      },
+      {
+        id: 'page-048',
+        module: 'qafila',
+        category: 'মাদানী তরবিয়্যত গাহ্',
+        title: 'প্রশিক্ষণ কেন্দ্রের কার্যক্রম',
+        darood: 'সুন্নাতের প্রশিক্ষণ ও পার্শ্ববর্তী এলাকায় দাওয়াত',
+        html: `<p>দূরে ও কাছের ইসলামী ভাইয়েরা এখানে অবস্থান করে আশিকানে রাসূলের সংস্পর্শে সুন্নাতের প্রশিক্ষণ লাভ করেন এবং পার্শ্ববর্তী এলাকায় গিয়ে “নেকীর দাওয়াতের” মাদানী ফুলের সুগন্ধ ছড়ান। এখানে সর্বদা ইসলামী ভাই উপস্থিত থাকেন এবং আল্লাহ্র রাস্তায় সময় ব্যয়কারীগণ ইলমে দ্বীনের মাদানী ফুল গ্রহণ করতে পারেন।</p>`
+      },
+      {
+        id: 'page-049',
+        module: 'qafila',
+        category: 'ইজতিমায়ি ইতিকাফ',
+        title: 'সূচনালগ্নের একাকী ইতিকাফ',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর দরূদ শরীফ পাঠ করা ভুলে গেলো...” (তাবারানী)',
+        html: `<p>দা'ওয়াতে ইসলামী প্রতিষ্ঠার দুই কিংবা তিন বছর পূর্বে রমযানুল মুবারকে আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> কাগজী বাজার, মীঠধর, বাবুল মদীনা করাচীর নূর মসজিদে (যেখানে তিনি ইমামতি করতেন) একা ইতিকাফ করেন। পরের বছর ইনফিরাদী কৌশিশে আরও দু'জন ভাই তাঁর সাথে ইতিকাফে প্রস্তুত হন।</p>`
+      },
+      {
+        id: 'page-050',
+        module: 'qafila',
+        category: 'ইজতিমায়ি ইতিকাফ',
+        title: '২৮ জন থেকে ৬০ জনের ইজতিমায়ি ইতিকাফ',
+        darood: 'গুলজারে হাবীব মসজিদ, গুলিস্থানে ওকাড়ভী, করাচী',
+        html: `<p>মিশুকতা ও ইনফিরাদী কৌশিশের বরকতে এক বছর ইতিকাফকারীর সংখ্যা <strong>২৮ জন</strong> পর্যন্ত পৌঁছে যায়। যে বছর দা'ওয়াতে ইসলামীর সূচনা হলো, সে বছর প্রথম মাদানী মারকায গুলজারে হাবীব মসজিদে দা'ওয়াতে ইসলামীর ব্যবস্থাপনায় সর্বপ্রথম ইজতিমায়ি ইতিকাফে প্রায় <strong>৬০ জন</strong> ইসলামী ভাই অংশ নেন।</p>`
+      },
+      {
+        id: 'page-051',
+        module: 'qafila',
+        category: 'ইজতিমায়ি ইতিকাফ',
+        title: 'রমযানের ৩০ ও শেষ ১০ দিনের ইতিকাফ',
+        darood: 'হাদিস: “আমার উপর অধিক হারে দরূদে পাক পাঠ করো...” (আবু ইয়ালা)',
+        html: `<p>পাকিস্তানসহ দুনিয়া জুড়ে অগণিত মসজিদে মাহে রমযানুল মুবারকের <strong>৩০ দিন ও শেষ ১০ দিন</strong> ইজতিমায়ে ইতিকাফের ব্যবস্থা হয়। এতে হাজারো ইসলামী ভাই ইবাদতের পাশাপাশি ইলমে দ্বীন অর্জন ও সুন্নাতের প্রশিক্ষণ নেন এবং অনেকে চাঁদ রাত থেকেই মাদানী কাফেলার মুসাফির হয়ে যান।</p>`
+      },
+      {
+        id: 'page-052',
+        module: 'qafila',
+        category: 'ইজতিমায়ি ইতিকাফ',
+        title: 'ইসলামী বোনদের ঘরোয়া ইতিকাফ',
+        darood: 'মসজিদে বায়ত (ঘরোয়া নামাযের স্থান)',
+        html: `<p>অসংখ্য ইসলামী বোন নিজ নিজ ঘরে “মসজিদে বায়ত তথা ঘরোয়া নামাযের স্থান”-এ ইতিকাফ করার সৌভাগ্য অর্জন করেন এবং পরস্পরের সংস্পর্শে থেকে সুন্নাতের প্রশিক্ষণ গ্রহণ করেন।</p>`
+      },
+      {
+        id: 'page-053',
+        module: 'qafila',
+        category: 'কিতাব নির্দেশিকা',
+        title: 'ইজতিমায়ি ইতিকাফের মাদানী বাহার',
+        darood: 'صَلُّوا عَلَی الْحَبِیْب! صَلَّی اللّٰہُ تَعَالٰی عَلٰی مُحَمَّد',
+        html: `<p>ইজতিমায়ি ইতিকাফের মাদানী বাহার পড়ার জন্য <strong>“ফয়যানে সুন্নাত ১ম খন্ড”</strong> এবং <strong>“দা'ওয়াতে ইসলামীর মাদানী বাহার”</strong> মাকতাবাতুল মদীনার যেকোনো শাখা থেকে হাদিয়া সহকারে সংগ্রহ করুন।</p>`
+      },
+      {
+        id: 'page-054',
+        module: 'qafila',
+        category: 'মাদানী কাফেলা',
+        title: 'সুন্নাত প্রশিক্ষণের ব্যবহারিক পরিবেশ',
+        darood: 'ইলমে দ্বীন ও নেকীর দাওয়াত',
+        html: `<p>মাদানী কাফেলায় সফরকারী আশিকানে রাসূল সশরীরে মসজিদ ও মহল্লায় গিয়ে সালাত, অজু, পবিত্রতা ও সুন্নাতের ব্যবহারিক প্রশিক্ষণ দেন।</p>`
+      },
+      {
+        id: 'page-055',
+        module: 'qafila',
+        category: 'মাদানী তরবিয়্যত গাহ্',
+        title: 'স্থানীয় কর্মী ও মুবাল্লিগ তৈরি',
+        darood: 'মাদানী তরবিয়্যত গাহ্',
+        html: `<p>তরবিয়্যত গাহে অবস্থান করে নতুন ও পুরাতন ভাইয়েরা দায়িত্বশীলতার আদব, সময়ানুবর্তিতা ও নেকীর দাওয়াতের কৌশল রপ্ত করেন।</p>`
+      },
+      {
+        id: 'page-056',
+        module: 'qafila',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ০৪ সারসংক্ষেপ: কাফেলা, তরবিয়্যত গাহ ও ইতিকাফ',
+        darood: 'সফর, প্রশিক্ষণ ও রমযানের ইতিকাফ',
+        html: `<p>মাদানী কাফেলা, তরবিয়্যত গাহ্ এবং ইজতিমায়ি ইতিকাফ—এই তিনটি ধারা মুসলমানদের ব্যক্তিগত সংশোধন ও সমষ্টিগত দাওয়াতের ভিত্তি মজবুত করে।</p>`
+      },
+
+      /* =====================================================================
+         MODULE 05: মসজিদ নির্মাণ, ইমাম ও বিশেষ ইসলামী ভাই (page-057 to page-070)
+      ===================================================================== */
+      {
+        id: 'page-057',
+        module: 'masjid',
+        category: 'মসজিদ নির্মাণ',
+        title: 'মসজিদ আবাদ করার আকাঙ্ক্ষা',
+        darood: 'হাদিস: “কিয়ামতের দিন আমার নিকটতম ব্যক্তি সেই হবে...” (তিরমিযী ও কানযুল উম্মাল)',
+        html: `<p>শায়খে তরীকত, আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> এর আকাঙ্ক্ষা হচ্ছে, আমাদের মসজিদসমূহ যেন জনাকীর্ণ (আবাদ) হয়ে যায়, সৌন্দর্য ফিরে আসুক এবং পুরাতন মসজিদ আবাদ করার পাশাপাশি নিত্যনতুন মসজিদ নির্মাণ করা হোক।</p>`
+      },
+      {
+        id: 'page-058',
+        module: 'masjid',
+        category: 'মসজিদ নির্মাণ',
+        title: 'মজলিশে খুদ্দামুল মাসাজিদ ও ফয়যানে মদীনা',
+        darood: 'الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ',
+        html: `<p>এই উদ্দেশ্যকে সামনে রেখে <strong>“মজলিশে খুদ্দামুল মাসাজিদ”</strong> প্রতিষ্ঠা করা হয়েছে, যার মাধ্যমে মসজিদ নির্মাণের কাজ চালু রয়েছে। ফয়যানে মদীনা নামে অনেক মাদানী মারকায প্রতিষ্ঠিত হয়েছে এবং মারকাযী মজলিশে শূরার অনুমতি ক্রমে এর ধারাবাহিকতা চলছে।</p><div class="quote-box">সুন্নাত কি বাহার আয়ী ফয়যানে মদীনা মে,<br>রহমত কি ঘটা ছায়ী ফয়যানে মদীনা মে।</div>`
+      },
+      {
+        id: 'page-059',
+        module: 'masjid',
+        category: 'অনুদান নীতিমালা',
+        title: 'দান-অনুদান ও মারকাযী শূরার অনুমতি',
+        darood: 'জামেয়াতুল মদীনা, মাদরাসাতুল মদীনা ও মাদানী মারকায',
+        html: `<p>দা'ওয়াতে ইসলামীর মাদানী মারকাযের নির্মাণকাজ, জামেয়াতুল মদীনা, মাদরাসাতুল মদীনা সহ অন্যান্য মাদানী কাজের খরচ মুসলমানদের দান-অনুদানের মাধ্যমে সম্পন্ন হয়। তবে সবার দান-অনুদান সংগ্রহ করার অনুমতি নেই; এজন্য <strong>দা'ওয়াতে ইসলামীর মারকাযী মজলিশে শূরার অনুমতি আবশ্যক</strong>।</p>`
+      },
+      {
+        id: 'page-060',
+        module: 'masjid',
+        category: 'মসজিদের ইমাম',
+        title: 'ইমাম, মুয়াজ্জিন ও খাদিমদের কল্যাণ',
+        darood: 'হাদিস: “যে ব্যক্তির নিকট আমার আলোচনা হলো...” (আত্ তারগীব ওয়াত্ তারহীব)',
+        html: `<p>অসংখ্য মসজিদ এমন রয়েছে যেখানে মসজিদ পরিচালনা কমিটি ইমাম, মুয়াজ্জিন বা খাদিমের বেতনাদি প্রদানে অপারগ হয়ে থাকে। সুতরাং এসকল ইমাম, মুয়াজ্জিন ও খাদিমের কল্যাণের স্বার্থে <strong>বেতন দা'ওয়াতে ইসলামী প্রদান করে আসছে</strong>।</p>`
+      },
+      {
+        id: 'page-061',
+        module: 'masjid',
+        category: 'বিশেষ ইসলামী ভাই',
+        title: 'বোবা, বধির এবং অন্ধ ইসলামী ভাই',
+        darood: 'বিশেষ ইসলামী ভাইদের মজলিশ',
+        html: `<p>শায়খে তরীকত আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> এর ফয়য ও বরকতে সাধারণ ইসলামী ভাইয়ের পাশাপাশি বিশেষ ইসলামী ভাই—অর্থাৎ <strong>বোবা, বধির ও অন্ধ ইসলামী ভাইয়েরা</strong>—উপকৃত হচ্ছেন, যাদের সমাজে সচরাচর গুরুত্ব দেওয়া হয় না।</p>`
+      },
+      {
+        id: 'page-062',
+        module: 'masjid',
+        category: 'বিশেষ ইসলামী ভাই',
+        title: 'ইশারা/সাংকেতিক ভাষায় ইজতিমা ও ইতিকাফ',
+        darood: 'الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ',
+        html: `<p>বিশেষ ইসলামী ভাইদের মজলিশের প্রচেষ্টায় পাকিস্তানের অনেক শহরে সাপ্তাহিক সুন্নাতে ভরা ইজতিমা, বিশেষ রাতের ইজতিমা ও রমযানের ইজতিমায়ি ইতিকাফে অন্ধ, বোবা ও বধিরদের জন্য আলাদা হালকার ব্যবস্থা করা হয়, যেখানে নিয়মিত ইশারা তথা সাংকেতিক ভাষায় নাত, বয়ান, যিকির ও দোয়া হয়।</p>`
+      },
+      {
+        id: 'page-063',
+        module: 'masjid',
+        category: 'বিশেষ ইসলামী ভাই',
+        title: '৩০ দিনের কুল্লে মদীনা কোর্স ও কাফেলা',
+        darood: 'ইশারা ভাষায় নেকীর দাওয়াত',
+        html: `<p>ইশারা তথা সাংকেতিক ভাষায় নেকীর দাওয়াতে সাড়া জাগানোর জন্য মুবাল্লিগদের <strong>৩০ দিনের কুল্লে মদীনা কোর্স</strong> করানো হয় এবং বোবা, বধির ও অন্ধ ইসলামী ভাইদের মাদানী কাফেলায়ও সফর করানো হয়।</p>`
+      },
+      {
+        id: 'page-064',
+        module: 'masjid',
+        category: 'মাদানী বাহার',
+        title: 'অমুসলিমের ইসলাম কবুল (২০০৭, করাচী)',
+        darood: 'হাদিস: “প্রতিটি উদ্দেশ্য সম্বলিত কাজ, যা দরূদ শরীফ ও যিকির ছাড়াই...” (মাতালিউল মুসাররাত)',
+        html: `<p>বাবুল মদীনা করাচীতে ২০০৭ সালে আল্লাহ্র রাস্তায় সফরকারী বোবা, বধির ও অন্ধ ইসলামী ভাইদের একটি মাদানী কাফেলা নির্দিষ্ট মসজিদে পৌঁছানোর জন্য বাসে আরোহন করলো। এতে কিছু সাধারণ ইসলামী ভাইও ছিলেন। আমীরে কাফেলা পাশে বসা ব্যক্তিকে ইনফিরাদী কৌশিশ করে নাম জিজ্ঞাসা করলেন।</p>`
+      },
+      {
+        id: 'page-065',
+        module: 'masjid',
+        category: 'মাদানী বাহার',
+        title: 'সাদা পোশাক, সবুজ পাগড়ী ও অন্ধ মুবাল্লিগ',
+        darood: 'রিসালা: “বোবা মুবাল্লিগ” (মাকতাবাতুল মদীনা)',
+        html: `<p>লোকটি বললেন: “আমি অমুসলিম, ইসলাম ধর্ম সম্পর্কে পড়ে প্রভাবিতও রয়েছি; কিন্তু মুসলমানদের চরিত্র অন্তরায় ছিল। আপনারা সবাই একই রকম সাদা পোশাক পরা, উচ্চ আওয়াজে সালাম দিলেন এবং অন্ধ ব্যক্তিরাও সাদা পোশাক ও সবুজ পাগড়ী পরে দাঁড়িওয়ালা হয়ে বের হয়েছেন।” আমীরে কাফেলা বললেন: “এই অন্ধ ইসলামী ভাই ঐ সকল মুসলমানের সংশোধনের জন্য বের হয়েছেন।” শুনে তিনি কলেমা পড়ে মুসলমান হয়ে গেলেন।</p>`
+      },
+      {
+        id: 'page-066',
+        module: 'masjid',
+        category: 'শরয়ী সতর্কতা',
+        title: 'সালামের নিয়্যত সংক্রান্ত শরয়ী নোট',
+        darood: 'পাদটীকা দ্রষ্টব্য',
+        html: `<p>বাস ইত্যাদিতে যেহেতু অমুসলিমও সফর করে এবং এদের সালাম করা নাজায়িয; সুতরাং <strong>শুধুমাত্র মুসলমানদের নিয়্যতে সালাম করা উচিৎ</strong>।</p>`
+      },
+      {
+        id: 'page-067',
+        module: 'masjid',
+        category: 'মসজিদ ও মারকায',
+        title: 'মসজিদ কেন্দ্রিক ইলমে দ্বীন',
+        darood: 'খুদ্দামুল মাসাজিদ',
+        html: `<p>মসজিদ নির্মাণ ও রক্ষণাবেক্ষণের পাশাপাশি স্থানীয় মুসল্লিদের নামায ও দ্বীনি শিক্ষার কেন্দ্র হিসেবে মসজিদকে সক্রিয় রাখা হয়।</p>`
+      },
+      {
+        id: 'page-068',
+        module: 'masjid',
+        category: 'বিশেষ ইসলামী ভাই',
+        title: 'সমাজের অবহেলিত শ্রেণির প্রতি যত্ন',
+        darood: 'খুসুসী মজলিশ',
+        html: `<p>দৃষ্টি, শ্রবণ বা বাকশক্তিহীন ভাইদের দ্বীনি শিক্ষায় যুক্ত করে তাদের মর্যাদা ও আত্মবিশ্বাস জাগ্রত করা হয়।</p>`
+      },
+      {
+        id: 'page-069',
+        module: 'masjid',
+        category: 'কিতাব নির্দেশিকা',
+        title: '“বোবা মুবাল্লিগ” রিসালা',
+        darood: 'মাকতাবাতুল মদীনা',
+        html: `<p>বোবা, বধির ও অন্ধ ইসলামী ভাইদের সম্পর্কে আরও অনেক মাদানী বাহার পড়ার জন্য <strong>“বোবা মুবাল্লিগ”</strong> রিসালা মাকতাবাতুল মদীনা থেকে হাদিয়ার বিনিময়ে সংগ্রহ করুন।</p>`
+      },
+      {
+        id: 'page-070',
+        module: 'masjid',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ০৫ সারসংক্ষেপ: মসজিদ, ইমাম ও বিশেষ ভাই',
+        darood: 'مَجْلِسُ خُدَّامِ الْمَسَاجِد ও বিশেষ মজলিশ',
+        html: `<p>মসজিদ নির্মাণ, ইমাম-মুয়াজ্জিনদের বেতন সহায়তা এবং বিশেষ ইসলামী ভাইদের প্রশিক্ষণ—সব মিলিয়ে মসজিদ ও সমাজের সেবামূলক কাজ পরিচালিত হয়।</p>`
+      },
+
+      /* =====================================================================
+         MODULE 06: জেলখানা ও কয়েদীদের সংশোধন (page-071 to page-082)
+      ===================================================================== */
+      {
+        id: 'page-071',
+        module: 'jail',
+        category: 'জেলখানা',
+        title: 'অপরাধের পথ ও জেলখানার বাস্তবতা',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর সারাদিনে ৫০ বার দরূদ শরীফ পড়ে...” (আল কওলুল বদী)',
+        html: `<p>সাধারণত কুরআন ও সুন্নাতের শিক্ষা থেকে বঞ্চিত লোকেরাই নফস ও শয়তানের ধোঁকায় পড়ে খুন, হত্যা, রাহাজানি, ভাঙচুর, চুরি, ডাকাতি, ব্যভিচার, মাদক দ্রব্যের ব্যবসা, জুয়া ইত্যাদি ঘৃণীত অপরাধে জড়িয়ে জেলখানার চার দেয়ালে বন্দি হয়ে পড়ে।</p>`
+      },
+      {
+        id: 'page-072',
+        module: 'jail',
+        category: 'মজলিশ ফয়যানে কুরআন',
+        title: 'জেলখানায় মাদানী কাজ ও তাওবা',
+        darood: 'الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ',
+        html: `<p>কয়েদীদের শিক্ষা ও প্রশিক্ষণের জন্য জেলখানার ভেতর দা'ওয়াতে ইসলামীর বিভাগ <strong>“মজলিশ ফয়যানে কুরআন”</strong>-এর মাধ্যমে মাদানী কাজ হয়। অসংখ্য ডাকাত ও অপরাধী তাওবাকারী হয়ে মুক্তির পর মাদানী কাফেলায় সফরকারী হচ্ছেন; আগ্নেয়াস্ত্রধারী এখন সুন্নাতের মাদানী ফুল ছড়াচ্ছেন এবং বিধর্মী কয়েদীরাও ইসলাম গ্রহণ করছেন।</p>`
+      },
+      {
+        id: 'page-073',
+        module: 'jail',
+        category: 'কয়েদীদের সংশোধন',
+        title: 'কুরআন শিক্ষা ও শরীয়াত কোর্স',
+        darood: 'আমীরে আহলে সুন্নাত دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ',
+        html: `<p>শায়খে তরীকত, আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> লিখেন যে, দা'ওয়াতে ইসলামীর মাদানী কাজ জেলখানাতেও সাড়া জাগাচ্ছে। অন্যান্য প্রচার কাজের পাশাপাশি জেলখানায় <strong>কুরআন শিক্ষা ও শরীয়াত কোর্স</strong>-এর ধারাবাহিকতা রয়েছে।</p>`
+      },
+      {
+        id: 'page-074',
+        module: 'jail',
+        category: 'মাদানী বাহার',
+        title: 'খুড্যিয়ার বিধবার চিঠি: পর্ব ১ (অতীতের কষ্ট)',
+        darood: 'হাদিস: “ঐ ব্যক্তির নাক ধুলামলিন হোক...” (হাকিম)',
+        html: `<p>বাবা বুল্লে শাহ <span class="arabic-text">رَحْمَۃُ اللّٰہِ تَعَالٰی عَلَیْہ</span> এর শহর জিলা কুসুর, পোস্ট খুড্যিয়া থেকে এক ইসলামী বোন লিখেন: আট বছর আগে বিধবা হওয়ার পর একমাত্র ছেলে অসৎ সঙ্গে পড়ে ঝগড়া-বিবাদ ও নেশার ব্যবসায় জড়ায়; বোঝাতে গেলে গালিগালাজ ও মারধর করতো। মামলার সাজায় সে জেলখানায় যায়।</p>`
+      },
+      {
+        id: 'page-075',
+        module: 'jail',
+        category: 'মাদানী বাহার',
+        title: 'খুড্যিয়ার বিধবার চিঠি: পর্ব ২ (জামিনে ফেরা ও পরিবর্তন)',
+        darood: 'سُبْحَانَ اللّٰہِ الْحَمْدُ لِلّٰہِ مَا شَاءَ اللّٰہُ',
+        html: `<p>প্রায় আট মাস পর জামিনে মুক্ত হয়ে ঘরে ফিরলে মা দেখেন, সেই উগ্র ছেলে পায়ে পড়ে কান্নাকাটি করে ক্ষমা চাইছে। মাগরীবের আজানে সে মসজিদে যায়, চেহারায় পবিত্রতার নূর ঝলমল করছে এবং কথায় কথায় <span class="arabic-text">سُبْحَانَ اللّٰہِ الْحَمْدُ لِلّٰہِ مَا شَاءَ اللّٰہُ</span> বলছে।</p>`
+      },
+      {
+        id: 'page-076',
+        module: 'jail',
+        category: 'মাদানী বাহার',
+        title: 'খুড্যিয়ার বিধবার চিঠি: পর্ব ৩ (রাত ২টার তাহাজ্জুদ ও মুনাজাত)',
+        darood: 'ইয়া ইলাহী মুনাজাত',
+        html: `<p>রাত প্রায় দু'টার দিকে মা ঘুম ভেঙে দেখেন, ছেলে বারান্দায় জায়নামায বিছিয়ে বিনয়ের সাথে তাহাজ্জুদ পড়ে কান্নাকাটি করে মুনাজাত করছে: “গুনাহোঁ ছে মুঝকো বাঁচাঁ ইয়া ইলাহী! বুরি খাছলতে ভি ছুড়া ইয়া ইলাহী! খাতাঁও কো মেরী মিটা ইয়া ইলাহী! মুজে নেক খাছলত বানা ইয়া ইলাহী! তুঝে ওয়াসেতা সারে নবী ও কা মওলা! মেরী বখশ দে হার খতা ইয়া ইলাহী!”</p>`
+      },
+      {
+        id: 'page-077',
+        module: 'jail',
+        category: 'মাদানী বাহার',
+        title: 'খুড্যিয়ার বিধবার চিঠি: পর্ব ৪ (জেলখানার মাদানী পরিবেশ)',
+        darood: 'الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ',
+        html: `<p>মা ও ছেলে জড়িয়ে ধরে কাঁদলেন। ছেলে জানালেন যে, জেলখানায় দা'ওয়াতে ইসলামীর মুবাল্লিগরা কুরআনে পাক, অজু, গোসল, সুন্নাত ও দোয়া শেখাতেন এবং ইনফিরাদী কৌশিশে তিনি গুনাহ থেকে তাওবা করেছেন।</p>`
+      },
+      {
+        id: 'page-078',
+        module: 'jail',
+        category: 'মাদানী বাহার',
+        title: 'খুড্যিয়ার বিধবার চিঠি: পর্ব ৫ (মায়ের দোয়া ও কৃতজ্ঞতা)',
+        darood: 'صَلُّوا عَلَی الْحَبِیْب! صَلَّی اللّٰہُ تَعَالٰی عَلٰی مُحَمَّد',
+        html: `<p>মা লিখেন: এ কথা শুনে আমার অন্তর মদীনার বাগানে পরিণত হলো। আমি দা'ওয়াতে ইসলামী ওয়ালাদের প্রতি কৃতজ্ঞ এবং দোয়া করি, আল্লাহ্ তাআলা জেলখানায় বন্দি সকল সন্তানকে মাদানী পরিবেশ নসীব করুন যাতে তারা অপরাধ থেকে ফিরে সুন্নাতের সাথে সম্পর্ক গড়ে।</p>`
+      },
+      {
+        id: 'page-079',
+        module: 'jail',
+        category: 'কিতাব নির্দেশিকা',
+        title: '“দা\'ওয়াতে ইসলামী কে জেলখানা জাত মে খিদমাত”',
+        darood: 'মাকতাবাতুল মদীনা প্রকাশিত রিসালা',
+        html: `<p>জেলখানায় সংশোধনের আরও মাদানী বাহার পড়ার জন্য <strong>“দা'ওয়াতে ইসলামী কে জেলখানা জাত মে খিদমাত”</strong> নামক মাকতাবাতুল মদীনা কর্তৃক প্রকাশিত রিসালা হাদিয়ার বিনিময়ে সংগ্রহ করুন।</p>`
+      },
+      {
+        id: 'page-080',
+        module: 'jail',
+        category: 'সংশোধন প্রক্রিয়া',
+        title: 'তাওবার পর সমাজে পুনর্বাসন',
+        darood: 'মাদানী কাফেলা',
+        html: `<p>কারাগার থেকে মুক্তি পাওয়ার পরও অনেক তাওবাকারী মাদানী কাফেলায় যুক্ত হয়ে নেকীর দাওয়াতের মাধ্যমে স্থিরতা অর্জন করেন।</p>`
+      },
+      {
+        id: 'page-081',
+        module: 'jail',
+        category: 'শিক্ষা ও প্রশিক্ষণ',
+        title: 'অক্ষরজ্ঞান, কুরআন ও শরীয়াত',
+        darood: 'মজলিশ ফয়যানে কুরআন',
+        html: `<p>বন্দি অবস্থায় দ্বীনের মৌলিক জ্ঞান ও কুরআন তিলাওয়াত শেখার সুযোগ মানুষের ভেতরে আত্মসম্মান ও আল্লাহ্-ভীতি জাগায়।</p>`
+      },
+      {
+        id: 'page-082',
+        module: 'jail',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ০৬ সারসংক্ষেপ: জেলখানায় সংশোধন',
+        darood: 'হতাশা থেকে তাওবা ও সুন্নাতের পথে',
+        html: `<p>দা'ওয়াতে ইসলামীর জেলখানা কার্যক্রম প্রমাণ করে যে, সঠিক পরিবেশ ও ইনফিরাদী কৌশিশের মাধ্যমে কঠিন অপরাধপ্রবণ মানুষও তাওবা করে নেক পথে ফিরতে পারে।</p>`
+      },
+
+      /* =====================================================================
+         MODULE 07: ইসলামী বোনদের কার্যক্রম ও কারকারদেগী (page-083 to page-096)
+      ===================================================================== */
+      {
+        id: 'page-083',
+        module: 'sisters',
+        category: 'ইসলামী বোনদের পরিবর্তন',
+        title: 'লক্ষ লক্ষ ইসলামী বোনের মাদানী পরিবর্তন',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর সারাদিনে ৫০ বার দরূদ শরীফ পড়ে...” (আল কওলুল বদী)',
+        html: `<p><strong>الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ</strong> লক্ষ লক্ষ ইসলামী বোনও আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> এর রক্ত ও ঘাম একাকার করে প্রতিষ্ঠিত দা'ওয়াতে ইসলামীর মাদানী বার্তা কবুল করেছেন এবং উম্মাহাতুল মুমিনীন ও বিবি ফাতেমাতুয যাহরা <span class="arabic-text">رَضِیَ اللّٰہُ تَعَالٰی عَنْہَا</span> এর অনুসারী হয়েছেন।</p>`
+      },
+      {
+        id: 'page-084',
+        module: 'sisters',
+        category: 'পর্দা ও মাদানী বোরকা',
+        title: 'শরয়ী পর্দা ও মাদানী বোরকার বরকত',
+        darood: 'رَضِیَ اللّٰہُ تَعَالٰی عَنْہُنَّ',
+        html: `<p>অশ্লীলতা ও বেপর্দা পরিবেশ থেকে বেরিয়ে এসে অনেক বোন শরয়ী পর্দা অবলম্বন করেছেন এবং <strong>মাদানী বোরকা</strong> তাদের জীবনের অবিচ্ছেদ্য অংশে পরিণত হয়েছে। শরয়ী পর্দা সহকারে ইসলামী বোনদের সাপ্তাহিক সুন্নাতে ভরা ইজতিমা অনুষ্ঠিত হয়।</p>`
+      },
+      {
+        id: 'page-085',
+        module: 'sisters',
+        category: 'শিক্ষা প্রতিষ্ঠান',
+        title: 'মাদরাসাতুল মদীনা ও জামেয়াতুল মদীনা (বালিকা/বোন)',
+        darood: 'হাফিজা ও মাদানিয়্যা আলিমা',
+        html: `<p>মাদানী মুন্নীদের এবং ইসলামী বোনদের ফ্রি কুরআন শিক্ষা দেওয়ার জন্য অনেক মাদরাসাতুল মদীনা এবং আলিমা বানানোর জন্য অসংখ্য জামেয়াতুল মদীনা প্রতিষ্ঠা করা হয়েছে। দা'ওয়াতে ইসলামীতে হাফিজা এবং মাদানিয়্যা আলিমা বেড়েই চলছে।</p>`
+      },
+      {
+        id: 'page-086',
+        module: 'sisters',
+        category: 'মাসিক কারকারদেগী',
+        title: 'কারকারদেগীর ঝলক: ঘর দরস (রবিউন নূর ১৪৩৩)',
+        darood: 'ফেব্রুয়ারী ২০১২ খ্রীষ্টাব্দ • মজলিশে মুশাওয়ারাত (পাকিস্তান)',
+        html: `<p>১৪৩৩ হিজরীর মাদানী মাস রবিউন নূর শরীফে (ফেব্রুয়ারী ২০১২) পাকিস্তানে ইসলামী বোনদের মজলিশে মুশাওয়ারাতের কারকারদেগী অনুযায়ী:</p><p><strong>(১) ঘর দরস:</strong> প্রায় <strong>৫২,১৫৭</strong>টি।</p>`
+      },
+      {
+        id: 'page-087',
+        module: 'sisters',
+        category: 'মাসিক কারকারদেগী',
+        title: 'কারকারদেগীর ঝলক: বালিগা মাদরাসাতুল মদীনা',
+        darood: 'রবিউন নূর ১৪৩৩ / ফেব্রুয়ারী ২০১২',
+        html: `<p><strong>(২) প্রত্যেহ চলমান মাদরাসাতুল মদীনা (বালিগা তথা প্রাপ্ত বয়স্কাদের):</strong> সংখ্যা প্রায় <strong>২,৬৪৫</strong>টি এবং এতে অংশগ্রহণকারীণীর সংখ্যা প্রায় <strong>৩০,১৩৬</strong> জন।</p>`
+      },
+      {
+        id: 'page-088',
+        module: 'sisters',
+        category: 'মাসিক কারকারদেগী',
+        title: 'কারকারদেগীর ঝলক: সাপ্তাহিক ইজতিমা ও তরবিয়্যতী হালকা',
+        darood: 'রবিউন নূর ১৪৩৩ / ফেব্রুয়ারী ২০১২',
+        html: `<p><strong>(৩) হালকা/এলাকা পর্যায়ের সাপ্তাহিক সুন্নাতে ভরা ইজতিমা:</strong> প্রায় <strong>৪,৫২১</strong>টি এবং অংশগ্রহণকারীণী প্রায় <strong>১,১৫,১৭৫</strong> জন।<br><strong>(৪) সাপ্তাহিক তরবিয়্যতী হালকা:</strong> প্রায় <strong>৬,৩৭৫</strong>টি।</p><div class="quote-box">মেরী জিস কদর হে বেহনে, সবহী মাদানী বোরকা পেহনে,<br>হো করম শাহে যামানা মাদানী মদীনে ওয়ালে।</div>`
+      },
+      {
+        id: 'page-089',
+        module: 'sisters',
+        category: 'মাদানী বাহার',
+        title: 'করাচীর বোনের বর্ণনা: পর্ব ১ (অতীতের উদাসীনতা)',
+        darood: 'হাদিস: “যখন তোমরা কোন কিছু ভুলে যাও...” (সা\'য়াদাতুদ দা\'রাঈন)',
+        html: `<p>বাবুল মদীনা (করাচীর) এক ইসলামী বোন বর্ণনা করেন: মা-বাবার পীড়াপীড়িতে কুরআনে পাক হিফজ করলেও পরে পুনরাবৃত্তি ছেড়ে দেওয়ায় মা-বাবা চিন্তিত ছিলেন। নিয়মিত নামাযে উদাসীনতা, ফ্যাশন ও সারারাত হেডফোনে ফিল্মি গান শোনা এবং টিভি ও নাটকের প্রতি তীব্র আসক্তিতে দিন-রাত কাটতো।</p>`
+      },
+      {
+        id: 'page-090',
+        module: 'sisters',
+        category: 'মাদানী বাহার',
+        title: 'করাচীর বোনের বর্ণনা: পর্ব ২ (মামীর দাওয়াত ও ইজতিমা)',
+        darood: 'ইনফিরাদী কৌশিশ ও স্নেহ',
+        html: `<p>মামী সাপ্তাহিক ইজতিমার দাওয়াত দিতেন; প্রথমে প্রত্যাখ্যান করলেও লাগাতার ইনফিরাদী কৌশিশে ইজতিমায় যান। সুন্নাতে ভরা বয়ান, যিকির ও দোয়া গভীর প্রভাব ফেলে; হালকা যিম্মাদার বোনের স্নেহ ও দাওয়াতে তিনি গান-বাজনা, সিনেমা ও নাটক থেকে তাওবা করেন।</p>`
+      },
+      {
+        id: 'page-091',
+        module: 'sisters',
+        category: 'মাদানী বাহার',
+        title: 'করাচীর বোনের বর্ণনা: পর্ব ৩ (খাদিমা ও কুরআন খতম)',
+        darood: 'آمِیْن بِجَاہِ النَّبِیِّ الْاَمِیْن صَلَّی اللّٰہُ تَعَالٰی عَلَیْہِ وَاٰلِہٖ وَسَلَّم',
+        html: `<p>মাকতাবাতুল মদীনার বয়ানের ক্যাসেট ও কিতাব-রিসালা পড়ে দায়িত্ববোধ জাগে এবং তিনি এলাকা মুশাওয়ারাতের খাদিমা হিসেবে মাদানী কাজে যুক্ত হন। মুফতিয়ে দা'ওয়াতে ইসলামী হাফেজ মুহাম্মদ ফারুক আত্তারী আল মাদানী <span class="arabic-text">رَحْمَۃُ اللّٰہِ تَعَالٰی عَلَیْہ</span> এর অনুসরণে প্রতিদিন এক মঞ্জিল করে প্রতি সপ্তাহে এক খতম কুরআন তিলাওয়াতের সৌভাগ্য অর্জন করেন।</p>`
+      },
+      {
+        id: 'page-092',
+        module: 'sisters',
+        category: 'পদ্য উদ্ধৃতি',
+        title: 'ইস্তিকামতের দোয়া',
+        darood: 'صَلُّوا عَلَی الْحَبِیْب! صَلَّی اللّٰہُ تَعَالٰی عَلٰی مُحَمَّد',
+        html: `<div class="quote-box">ইস্তিকামত দ্বীন পর ইয়া মুস্তফা করদো আতা,<br>বেহরে খাব্বাব ও বিলাল ও আলে ইয়াসির ইয়া নবী।</div>`
+      },
+      {
+        id: 'page-093',
+        module: 'sisters',
+        category: 'পারিবারিক সংশোধন',
+        title: 'ঘর থেকে দ্বীনের আলো',
+        darood: 'ঘর দরস',
+        html: `<p>ঘর দরসের মাধ্যমে পরিবার ও প্রতিবেশী নারীদের মাঝে কুরআন ও সুন্নাতের সহজ বার্তা পৌঁছে দেওয়া হয়।</p>`
+      },
+      {
+        id: 'page-094',
+        module: 'sisters',
+        category: 'ইলমে দ্বীন',
+        title: 'নারী শিক্ষার বিস্তৃতি',
+        darood: 'জামেয়াতুল মদীনা (বোন)',
+        html: `<p>বোনদের জন্য নির্ধারিত শিক্ষাপ্রতিষ্ঠানগুলোতে দ্বীনের মৌলিক ও উচ্চতর শিক্ষা দেওয়া হয়।</p>`
+      },
+      {
+        id: 'page-095',
+        module: 'sisters',
+        category: 'দাওয়াতী অবদান',
+        title: 'সমান তালে মাদানী কাজ',
+        darood: 'الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ',
+        html: `<p>মাদানী কাজে ইসলামী ভাইদের তুলনায় ইসলামী বোনেরাও কোনোভাবে পিছিয়ে নেই।</p>`
+      },
+      {
+        id: 'page-096',
+        module: 'sisters',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ০৭ সারসংক্ষেপ: ইসলামী বোনদের কার্যক্রম',
+        darood: 'পর্দা, শিক্ষা ও কারকারদেগী',
+        html: `<p>শরয়ী পর্দা, শিক্ষাপ্রতিষ্ঠান, ঘর দরস ও সাপ্তাহিক ইজতিমার মাধ্যমে লক্ষ লক্ষ ইসলামী বোন সুন্নাতের পথে অগ্রসর হচ্ছেন।</p>`
+      },
+
+      /* =====================================================================
+         MODULE 08: মাদানী ইনআমাত ও ফিক্রে মদীনা (page-097 to page-108)
+      ===================================================================== */
+      {
+        id: 'page-097',
+        module: 'inaamat',
+        category: 'মাদানী ইনআমাত',
+        title: 'মাদানী ইনআমাতের পরিচয়',
+        darood: 'হাদিস: “ঐ ব্যক্তির নাক ধুলামলিন হোক...” (হাকিম)',
+        html: `<p>শায়খে তরীকত, আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> ফিতনা-ফ্যাসাদের যুগে সহজভাবে নেক কাজ করা ও গুনাহ থেকে বাঁচার নিয়মাবলী সম্বলিত শরীয়াত ও তরীকতের সমন্বিত সমষ্টি <strong>“মাদানী ইনআমাত”</strong> প্রশ্নাবলী আকারে প্রদান করেছেন।</p>`
+      },
+      {
+        id: 'page-098',
+        module: 'inaamat',
+        category: 'মাদানী ইনআমাত',
+        title: 'বিভিন্ন শ্রেণির মাদানী ইনআমাতের সংখ্যা',
+        darood: 'প্রশ্নাবলীর সংখ্যা',
+        html: `<p>বিভিন্ন শ্রেণির জন্য নির্ধারিত মাদানী ইনআমাতের সংখ্যা হলো:</p><p>• ইসলামী ভাইদের জন্য: <strong>৭২টি</strong><br>• ইসলামী বোনদের জন্য: <strong>৬৩টি</strong><br>• ইলমে দ্বীন অর্জনকারী ছাত্রদের জন্য: <strong>৯২টি</strong><br>• ইলমে দ্বীন অর্জনকারী ছাত্রীদের জন্য: <strong>৮৩টি</strong><br>• মাদানী মুন্না ও মুন্নিদের জন্য: <strong>৪০টি</strong><br>• খুসুসী তথা বিশেষ ইসলামী ভাইদের (বোবা, বধির) জন্য: <strong>২৭টি</strong></p>`
+      },
+      {
+        id: 'page-099',
+        module: 'inaamat',
+        category: 'ফিক্রে মদীনা',
+        title: 'ফিক্রে মদীনা ও রিসালা জমার নিয়ম',
+        darood: 'الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ',
+        html: `<p>প্রতিদিন একটি সময় নির্দিষ্ট করে <strong>“ফিক্রে মদীনা”</strong> তথা নিজের আমল পর্যবেক্ষণ করে পকেট সাইজ মাদানী ইনআমাতের রিসালায় খালি ঘর পূরণ করতে হয় এবং হিজরী সন অনুযায়ী প্রত্যেক মাদানী মাস অর্থাৎ চন্দ্র মাসের <strong>প্রথম দশ দিনের মধ্যেই</strong> নিজ এলাকার মাদানী ইনআমাতের যিম্মাদারের নিকট জমা করাতে হয়।</p>`
+      },
+      {
+        id: 'page-100',
+        module: 'inaamat',
+        category: 'মাদানী ইনআমাত',
+        title: 'আমলের বরকত ও সুন্নাতের অনুসরণ',
+        darood: 'ঈমানের হিফাযত ও গুনাহের প্রতি ঘৃণা',
+        html: `<p>মাদানী ইনআমাতকে আপন করে নেওয়ার পর নেক কাজ করা ও গুনাহ থেকে বাঁচার প্রতিবন্ধকতা দূর হয় এবং সুন্নাতের অনুসরণ, গুনাহের প্রতি ঘৃণা ও ঈমানের হিফাযতের চিন্তা সৃষ্টি হয়।</p>`
+      },
+      {
+        id: 'page-101',
+        module: 'inaamat',
+        category: 'মাদানী বাহার',
+        title: 'মাদানী ইনআমাত পূরণকারীদের সুসংবাদ',
+        darood: 'ফয়যানে সুন্নাত, অধ্যায়- ফয়যানে রমযান, ১ম খন্ড, ১১৩৫ পৃষ্ঠা',
+        html: `<p>হায়দারাবাদ (বাবুল ইসলাম, সিন্ধু) এর এক ইসলামী ভাই শপথ সহকারে বর্ণনা করেন: রজবুল মুরাজ্জাব ১৪২৬ হিজরীর এক রাতে স্বপ্নে মুস্তফা জানে রহমত, হুযুর পুরনূর <span class="arabic-text">صَلَّی اللّٰہُ تَعَالٰی عَلَیْہِ وَاٰلِہٖ وَسَلَّم</span> এর দীদার নসীব হলো এবং ঠোঁট মুবারক থেকে এই বাণী বর্ষিত হলো: যে এ মাসে প্রতিদিন নিয়মিতভাবে মাদানী ইনআমাত সম্পর্কিত ফিক্রে মদীনা করবে, আল্লাহ্ তাআলা তাকে ক্ষমা করে দিবেন।</p><div class="quote-box">মাদানী ইনআমাত কী ভী মারহাবা কিয়া বাত হে,<br>কুরবে হক কে তালিবোঁ কে ওয়াসতে সাওগাত হে।</div>`
+      },
+      {
+        id: 'page-102',
+        module: 'inaamat',
+        category: 'আত্মপর্যালোচনা',
+        title: 'নিজের আমল পর্যবেক্ষণের অভ্যাস',
+        darood: 'ফিক্রে মদীনা',
+        html: `<p>ঘুমাবার আগে দিনের আমল-অপআমল হিসাব করলে ভুল শুধরে নেওয়া এবং নেক আমল বাড়ানো সহজ হয়।</p>`
+      },
+      {
+        id: 'page-103',
+        module: 'inaamat',
+        category: 'শিক্ষার্থী ও শিশু',
+        title: 'ছাত্র-ছাত্রী ও মুন্না-মুন্নীদের ইনআমাত',
+        darood: '৯২, ৮৩ ও ৪০টি',
+        html: `<p>বয়স ও পড়াশোনার ধরন অনুযায়ী আলাদা প্রশ্নাবলী থাকায় শিশু থেকে শিক্ষার্থী—সবার জন্যই আমল করা সহজ হয়।</p>`
+      },
+      {
+        id: 'page-104',
+        module: 'inaamat',
+        category: 'বিশেষ শ্রেণি',
+        title: 'বোবা ও বধির ভাইদের ২৭টি ইনআমাত',
+        darood: 'খুসুসী মাদানী ইনআমাত',
+        html: `<p>বিশেষ প্রয়োজন ও সক্ষমতার কথা মাথায় রেখে বিশেষ ভাইদের জন্য ২৭টি মাদানী ইনআমাত নির্ধারিত রয়েছে।</p>`
+      },
+      {
+        id: 'page-105',
+        module: 'inaamat',
+        category: 'মাসিক নিয়মানুবর্তিতা',
+        title: 'চন্দ্র মাসের প্রথম ১০ দিনে জমা',
+        darood: 'মাদানী মাস',
+        html: `<p>নিয়মিত জমা দেওয়ার অভ্যাস আত্মজবাবদিহিতা ও ধারাবাহিকতা বজায় রাখতে সাহায্য করে।</p>`
+      },
+      {
+        id: 'page-106',
+        module: 'inaamat',
+        category: 'কিতাব নির্দেশিকা',
+        title: 'মাকতাবাতুল মদীনা থেকে রিসালা সংগ্রহ',
+        darood: 'পকেট সাইজ মাদানী ইনআমাত',
+        html: `<p>সকলের উচিৎ সচ্চরিত্রবান মুসলমান হওয়ার জন্য মাকতাবাতুল মদীনার যেকোনো শাখা থেকে মাদানী ইনআমাতের রিসালা সংগ্রহ করা।</p>`
+      },
+      {
+        id: 'page-107',
+        module: 'inaamat',
+        category: 'রূহানী উপকার',
+        title: 'গুনাহ থেকে আত্মরক্ষা',
+        darood: 'صَلُّوا عَلَی الْحَبِیْب! صَلَّی اللّٰہُ تَعَالٰی عَلٰی مُحَمَّد',
+        html: `<p>প্রতিদিনের জবাবদিহিতা মানুষকে অসতর্ক গুনাহ ও গাফিলতি থেকে সতর্ক রাখে।</p>`
+      },
+      {
+        id: 'page-108',
+        module: 'inaamat',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ০৮ সারসংক্ষেপ: মাদানী ইনআমাত',
+        darood: 'শরীয়াত ও তরীকতের সমন্বিত অনুশীলন',
+        html: `<p>মাদানী ইনআমাত ও ফিক্রে মদীনা প্রতিদিন নিজের আমল যাচাই করে সুন্নাত অনুযায়ী জীবন গড়ার এক কার্যকর মাধ্যম।</p>`
+      }
+    );
+  </script>
+
+  <!-- Part 3: Modules 09 to 12 (page-109 to page-170) -->
+  <script>
+    window.PAGES.push(
+      /* =====================================================================
+         MODULE 09: মাদানী মুযাকারা, রূহানী চিকিৎসা ও ইস্তিখারা (page-109 to page-122)
+      ===================================================================== */
+      {
+        id: 'page-109',
+        module: 'muzakara',
+        category: 'মাদানী মুযাকারা',
+        title: 'মাদানী মুযাকারার পরিচয় ও বিষয়বস্তু',
+        darood: 'হাদিস: “আমার উপর দরূদ শরীফ পাঠ করো, আল্লাহ তাআলা তোমাদের উপর রহমত নাযিল করবেন।” (ইবনে আ\'দী)',
+        html: `<p>আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> এর সংস্পর্শ মূলত অনেক বড় নেয়ামত। তাঁর সংস্পর্শে থেকে উপকার অর্জনার্থে অগণিত ইসলামী ভাই বিভিন্ন পর্যায়ে অনুষ্ঠিত <strong>“মাদানী মুযাকারা”</strong> সমূহে আক্বীদা ও আমল, ফযিলত ও গুণাবলী, শরীয়াত ও তরীকত, ইতিহাস ও জীবনী, বিজ্ঞান ও চিকিৎসা, চারিত্রিক ও ইসলামী জ্ঞান, সামাজিক, অর্থনৈতিক ও সাংগঠনিক বিষয়াদিসহ অগণিত বিষয়ে প্রশ্ন করেন।</p>`
+      },
+      {
+        id: 'page-110',
+        module: 'muzakara',
+        category: 'মাদানী মুযাকারা',
+        title: 'প্রজ্ঞাপূর্ণ উত্তর ও দরূদের শ্লোগান',
+        darood: 'صَلُّوا عَلَی الْحَبِیْب! صَلَّی اللّٰہُ تَعَالٰی عَلٰی مُحَمَّد',
+        html: `<p>শায়খে তরীকত, আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> প্রশ্নকারীদের প্রজ্ঞাপূর্ণ ও ইশকে রাসূলে ভরা উত্তর প্রদান করেন এবং আপন অভ্যাস অনুযায়ী বিভিন্ন সময়ে <span class="arabic-text">صَلُّوا عَلَی الْحَبِیْب</span> এর হৃদয়গ্রাহী শ্লোগান দিয়ে উপস্থিত লোকদের দরূদ শরীফ পাঠ করার সৌভাগ্য প্রদান করেন।</p>`
+      },
+      {
+        id: 'page-111',
+        module: 'muzakara',
+        category: 'রূহানী চিকিৎসা',
+        title: 'মজলিশে মাকতুবাত ও তাবীযাতে আত্তারিয়া',
+        darood: 'ফি সাবিলিল্লাহ (ফ্রি) চিকিৎসা ও ইস্তিখারা',
+        html: `<p><strong>الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ</strong> দা'ওয়াতে ইসলামীর বিভাগ <strong>“মজলিশে মাকতুবাত ও তাবীযাতে আত্তারিয়া”</strong> এর অধীনে দুঃখী অসহায় মুসলমানদের আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> এর অনুমতি প্রাপ্ত তাবীযের মাধ্যমে 'ফি সাবিলিল্লাহ' (ফ্রি) চিকিৎসা করা হয় এবং ইস্তিখারা করার ব্যবস্থাও রয়েছে।</p>`
+      },
+      {
+        id: 'page-112',
+        module: 'muzakara',
+        category: 'পরিসংখ্যান',
+        title: 'তাবীযাতে আত্তারিয়ার স্টল ও রোগী সংখ্যা',
+        darood: 'মাকতুবাতে আত্তারিয়া ও ফ্রি সেবা',
+        html: `<p>এক হিসাব অনুযায়ী মজলিশের পক্ষ থেকে:<br>• পাকিস্তান জুড়ে প্রতিদিন তাবীযাতে আত্তারিয়ার বস্তা (স্টল): প্রায় <strong>৬০০ স্থানে</strong><br>• দেশের বাইরে: প্রায় <strong>১৫০-এর বেশি স্থানে</strong><br>• প্রতিমাসে রোগীর সংখ্যা: প্রায় <strong>১,২৫,০০০</strong><br>• মাসিক মাকতুবাতে আত্তারিয়া (হাতে হাতে, ডাকযোগে, নেটযোগে): <strong>৬০,০০০</strong>-ও অধিক।</p>`
+      },
+      {
+        id: 'page-113',
+        module: 'muzakara',
+        category: 'পরিসংখ্যান',
+        title: 'মাসিক তাবীয, ওযীফা ও মাদানী কাফেলা',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর জুমার দিন ২০০ বার দরূদ শরীফ পড়ে...” (কানযুল উম্মাল)',
+        html: `<p>• মাসিক তাবীযাতে আত্তারিয়া ও বিভিন্ন ওযীফা: প্রায় <strong>৪ লাখেরও বেশি</strong><br>• তাবীযাতে আত্তারিয়ার বস্তা থেকে মাসে মাদানী কাফেলা (৩ দিনের): প্রায় <strong>১০০টিরও বেশি</strong><br>• নতুন ইসলামী ভাই সাপ্তাহিক ইজতিমায় অংশগ্রহণ: প্রায় <strong>১০,০০০</strong><br>• প্রতি মাসে সিলসিলা আলীয়া কাদেরীয়া রযবীয়া আত্তারীয়ায় সম্পৃক্ত: প্রায় <strong>২৬,০০০</strong>-এর বেশি।</p>`
+      },
+      {
+        id: 'page-114',
+        module: 'muzakara',
+        category: 'সেবা গ্রহণ পদ্ধতি',
+        title: 'তাবীযাতে আত্তারিয়া সংগ্রহের নিয়ম',
+        darood: 'সাপ্তাহিক সুন্নাতে ভরা ইজতিমা',
+        html: `<p>তাবীযাতে আত্তারিয়া সংগ্রহ করার জন্য ইসলামী ভাইদের উচিৎ নিজ শহরে অনুষ্ঠিত সাপ্তাহিক সুন্নাতে ভরা ইজতিমায় অংশগ্রহণ করা এবং সেখানকার তাবীযাতে আত্তারিয়ার বস্তা (স্টল) থেকে তাবীয সংগ্রহ করা।</p>`
+      },
+      {
+        id: 'page-115',
+        module: 'muzakara',
+        category: 'মাদানী বাহার',
+        title: 'মস্তিষ্কে টিউমার: পর্ব ১ (অসহায় অবস্থা)',
+        darood: 'হাদিস: “যে ব্যক্তি জুমার দিন আমার উপর দরূদ শরীফ পড়বে...” (কানযুল উম্মাল)',
+        html: `<p>সক্কর (বাবুল ইসলাম, সিন্ধু) এর স্থানীয় এক ইসলামী ভাইয়ের শপথ করা বর্ণনা: এলাকার এক ব্যক্তির ব্রেইন টিউমার হয়েছিল, দু'বার অপারেশন হয়েছিল এবং ডাক্তাররাও অপারগতা প্রকাশ করেছিলেন। একদিন তার ছোট ভাই উৎকণ্ঠিত হয়ে তাবীযাতে আত্তারিয়ার বস্তায় কাঁদতে কাঁদতে এসে বললো: “ভাইজানের অবস্থা অনেক খারাপ, মনে হচ্ছে আজই শেষ রাত, কোনো তাবীয দিন।”</p>`
+      },
+      {
+        id: 'page-116',
+        module: 'muzakara',
+        category: 'মাদানী বাহার',
+        title: 'মস্তিষ্কে টিউমার: পর্ব ২ (তাবীযের বরকত ও সুস্থতা)',
+        darood: 'الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ',
+        html: `<p>মজলিশের ইসলামী ভাইয়েরা তাকে সান্ত্বনা দিয়ে তাবীযাতে আত্তারিয়া দিলেন। দ্বিতীয় দিন তার ভাই খুশি হয়ে ফিরে এসে জানালেন: “ঘরে গিয়ে মাথায় তাবীয বাঁধার কয়েক মিনিটের মধ্যেই ভাইজান চোখ খুললেন, বসে খাবার খেলেন।” ২ দিন পর সেই রোগী নিজে পায়ে হেঁটে এসে বললেন: “আমি এখন <strong>৭৫%</strong> সুস্থতা বোধ করছি।”</p>`
+      },
+      {
+        id: 'page-117',
+        module: 'muzakara',
+        category: 'কিতাব নির্দেশিকা',
+        title: 'রূহানী চিকিৎসার রিসালাসমূহ',
+        darood: 'মাকতাবাতুল মদীনা',
+        html: `<p>রূহানী চিকিৎসা (তাবীযাতে আত্তারিয়ার) আরও মাদানী বাহার পড়ার জন্য <strong>“খওফ নাক বালা”</strong>, <strong>“পুর আসরার কুত্তা”</strong>, <strong>“সিংগওয়ালী দুলহান”</strong> ও <strong>“খোশ নসীব মরীজ”</strong> নামক রিসালাগুলো মাকতাবাতুল মদীনা থেকে সংগ্রহ করুন।</p>`
+      },
+      {
+        id: 'page-118',
+        module: 'muzakara',
+        category: 'ইস্তিখারা সেবা',
+        title: 'মাসনূন ইস্তিখারা ও দিকনির্দেশনা',
+        darood: 'مَكْتُوْبَات ও ইস্তিখারা',
+        html: `<p>গুরুত্বপূর্ণ শরয়ী ও পারিবারিক সিদ্ধান্তে দ্বিধাদ্বন্দ্ব দূর করতে তাবীযাতে আত্তারিয়ার অধীনে ফ্রি ইস্তিখারার ব্যবস্থা রয়েছে।</p>`
+      },
+      {
+        id: 'page-119',
+        module: 'muzakara',
+        category: 'পত্র যোগাযোগ',
+        title: 'সমবেদনা ও সান্ত্বনা পত্র',
+        darood: 'মাকতুবাতে আত্তারিয়া',
+        html: `<p>দুঃখী ও অসুস্থ মুসলমানদের জন্য দোয়া ও সান্ত্বনা পত্র প্রেরণ করে তাদের মানসিক শক্তি ও তাওয়াক্কুল বাড়ানো হয়।</p>`
+      },
+      {
+        id: 'page-120',
+        module: 'muzakara',
+        category: 'রূহানী চিকিৎসা',
+        title: 'দোয়া ও ওযীফার মাধ্যমে আরোগ্য',
+        darood: 'আল্লাহ্ তাআলাই আরোগ্য প্রদানকারী',
+        html: `<p>চিকিৎসার পাশাপাশি আল্লাহ্ তাআলার উপর ভরসা, দরূদ শরীফ ও দোয়া মুমিনের বড় সহায়।</p>`
+      },
+      {
+        id: 'page-121',
+        module: 'muzakara',
+        category: 'সাপ্তাহিক আসর',
+        title: 'সিলসিলায় সম্পৃক্ততা ও ইজতিমায় আগমন',
+        darood: 'কাদেরীয়া রযবীয়া আত্তারীয়া',
+        html: `<p>অসুস্থতা বা পেরেশানিতে আসা বহু মানুষ আরোগ্য ও মানসিক শান্তি পেয়ে দা'ওয়াতে ইসলামীর মাদানী পরিবেশে স্থায়ীভাবে যুক্ত হন।</p>`
+      },
+      {
+        id: 'page-122',
+        module: 'muzakara',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ০৯ সারসংক্ষেপ: মুযাকারা ও রূহানী চিকিৎসা',
+        darood: 'ইলমী প্রশ্নোত্তর ও ফ্রি রূহানী সেবা',
+        html: `<p>মাদানী মুযাকারায় প্রজ্ঞাপূর্ণ ইলমী সমাধান এবং তাবীযাতে আত্তারিয়ায় ফ্রি রূহানী চিকিৎসা ও ইস্তিখারা উম্মতের কল্যাণে নিয়োজিত।</p>`
+      },
+
+      /* =====================================================================
+         MODULE 10: হাজী প্রশিক্ষণ ও শিক্ষাপ্রতিষ্ঠানসমূহ (page-123 to page-138)
+      ===================================================================== */
+      {
+        id: 'page-123',
+        module: 'edu',
+        category: 'হাজীদের প্রশিক্ষণ',
+        title: 'মজলিশে হজ্জ ও ওমরা',
+        darood: 'হাদিস: “আমার প্রতি অধিকহারে দরূদ শরীফ পাঠ করো...” (জামে সগীর)',
+        html: `<p>হজ্বের মৌসুমে হাজী ক্যাম্পে দা'ওয়াতে ইসলামীর বিভাগ <strong>“মজলিশে হজ্জ ও ওমরা”</strong>-এর ব্যবস্থাপনায় মুবাল্লিগগণ হাজীদের প্রশিক্ষণ দেন। হজ্ব ও যিয়ারতে মদীনার পথনির্দেশনার জন্য <strong>“রফিকুল হারামাঈন”</strong> ও <strong>“রফিকুল মু'তামিরীন”</strong> ইত্যাদি কিতাব ফ্রি বণ্টন করা হয়।</p>`
+      },
+      {
+        id: 'page-124',
+        module: 'edu',
+        category: 'শিক্ষা প্রতিষ্ঠান',
+        title: 'ছাত্রদের মাঝে মাদানী কাজ',
+        darood: 'আমীরে আহলে সুন্নাত دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ',
+        html: `<p>আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> বলেন: “ছাত্ররা দেশ ও জাতির মূল্যবান সম্পদ, ভবিষ্যতে এরাই জাতিকে পরিচালনা করবে।” দ্বীনী মাদরাসা, স্কুল, কলেজ ও ইউনিভার্সিটির শিক্ষক ও ছাত্রদের সুন্নাতের আলোকে আলোকিত করতে মাদানী কাজ এবং ছুটির দিনে “ফয়যানে কুরআন ও হাদীস কোর্স” করানো হয়।</p>`
+      },
+      {
+        id: 'page-125',
+        module: 'edu',
+        category: 'জামেয়াতুল মদীনা',
+        title: 'জামেয়াতুল মদীনার সূচনা (১৯৯৫)',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর প্রতিদিন সকালে দশবার ও সন্ধ্যায় দশবার...” (মাজমাউয যাওয়ায়েদ)',
+        html: `<p>দা'ওয়াতে ইসলামীর অধীনে জামেয়াতুল মদীনার সর্বপ্রথম শাখা খোলা হয় <strong>১৯৯৫ সালে</strong> নিউ করাচীর এলাকা মাদরাসাতুল মদীনা, গোদরা কলোনীর দ্বিতীয় তলায়।</p>`
+      },
+      {
+        id: 'page-126',
+        module: 'edu',
+        category: 'জামেয়াতুল মদীনা',
+        title: '২০২টি জামেয়া ও আলিম-আলিমা কোর্স',
+        darood: '১৪৩৩ হিজরী পর্যন্ত পরিসংখ্যান',
+        html: `<p>দেশ ও বিদেশে ১৪৩৩ হিজরী পর্যন্ত <strong>২০২টি</strong> জামেয়াতুল মদীনা প্রতিষ্ঠা করা হয়েছে। যার মাধ্যমে প্রায় <strong>৯,২০৬ জন</strong> ইসলামী ভাইকে (প্রয়োজনে থাকা-খাওয়ার সুবিধাসহ) “দরসে নিজামী” (আলিম কোর্স) এবং প্রায় <strong>৩,৭৬২ জন</strong> ইসলামী বোনকে “আলিমা কোর্স” ফ্রি শিক্ষা দেওয়া হয়।</p>`
+      },
+      {
+        id: 'page-127',
+        module: 'edu',
+        category: 'জামেয়াতুল মদীনা',
+        title: 'তানযিমুল মাদারিস বোর্ডে সাফল্য ও “মাদানী” উপাধি',
+        darood: 'الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ',
+        html: `<p>আহলে সুন্নাতের মাদরাসার রাষ্ট্রীয় শিক্ষা বোর্ড <strong>তানযিমুল মাদারিস (পাকিস্তান)</strong>-এর পরীক্ষায় বহু বছর ধরে ছাত্র-ছাত্রীরা মেধা তালিকায় প্রথম, দ্বিতীয় ও তৃতীয় স্থান অর্জন করে আসছে। জামেয়াতুল মদীনা থেকে সনদপ্রাপ্ত ওলামাদের নামের সাথে <strong>“মাদানী”</strong> লেখা ও বলা হয়।</p>`
+      },
+      {
+        id: 'page-128',
+        module: 'edu',
+        category: 'মাদরাসাতুল মদীনা',
+        title: '১১০৮টি মাদরাসা ও ৭২,০০০ শিক্ষার্থী',
+        darood: 'ফ্রি হিফয ও নাযেরা শিক্ষা',
+        html: `<p>পাকিস্তানে মাদরাসাতুল মদীনা (বালক ও বালিকা)-এর সংখ্যা প্রায় <strong>১,১০৮টি</strong> এবং এতে <strong>৭২,০০০ (বাহাত্তর হাজার)</strong> মাদানী মুন্না ও মুন্নীকে ফ্রি হিফয ও নাযেরার শিক্ষা দেওয়া হচ্ছে।</p>`
+      },
+      {
+        id: 'page-129',
+        module: 'edu',
+        category: 'মাদরাসাতুল মদীনা',
+        title: 'মাদরাসাতুল মদীনা (প্রাপ্ত বয়স্ক)',
+        darood: 'হাদিস: “যে ব্যক্তি কিতাবে আমার উপর দরূদ শরীফ লিখে...” (তাবারানী)',
+        html: `<p>বিভিন্ন মসজিদে সাধারণত ইশার নামাযের পর হাজারো <strong>মাদরাসাতুল মদীনা (প্রাপ্ত বয়স্কদের)</strong> ব্যবস্থা রয়েছে। যাতে প্রাপ্ত বয়স্ক ইসলামী ভাইয়েরা বিনা ফীতে সঠিক মাখরাজসহ বিশুদ্ধ কুরআন শিক্ষা, দোয়া মুখস্থ, নামায পরিশুদ্ধ ও সুন্নাতের শিক্ষা অর্জন করেন।</p>`
+      },
+      {
+        id: 'page-130',
+        module: 'edu',
+        category: 'স্বাস্থ্যসেবা',
+        title: 'ফয়যানে মদীনা করাচীতে ১১ শয্যার হাসপাতাল',
+        darood: 'ছাত্র ও মাদানী কর্মচারীদের ফ্রি চিকিৎসা',
+        html: `<p>স্বল্প পরিসরে হাসপাতাল প্রতিষ্ঠা করা হয়েছে যাতে অসুস্থ ছাত্র ও মাদানী কর্মচারীদের ফ্রি চিকিৎসা সেবা দেওয়া হয়। আন্তর্জাতিক মাদানী মারকায ফয়যানে মদীনা করাচীতে <strong>১১ শয্যা বিশিষ্ট</strong> হাসপাতাল রয়েছে।</p>`
+      },
+      {
+        id: 'page-131',
+        module: 'edu',
+        category: 'তাখাসসুস ফিল ফিক্',
+        title: 'মুফতী কোর্সের সূচনা ও ২ বছর মেয়াদ',
+        darood: 'হাদিস: “তোমরা যেখানেই থাকো আমার উপর দরূদে পাক পড়ো...” (তাবারানী)',
+        html: `<p>জামেয়াতুল মদীনাতে দাওরায়ে হাদীস সমাপ্ত করার পর বিজ্ঞ ওলামায়ে কিরামের তত্ত্বাবধানে দুই বছর মেয়াদী <strong>“তাখাসসুস ফিল ফিক্”</strong> (ইফতা/মুফতী কোর্স) করানো হয়। ভর্তির জন্য নিয়মমাফিক টেস্ট নেওয়া হয় এবং ছাত্রদের সাথে ইজারা (চাকরির চুক্তি) করা হয় যাতে তারা আর্থিক চিন্তামুক্ত হয়ে পড়তে পারেন।</p>`
+      },
+      {
+        id: 'page-132',
+        module: 'edu',
+        category: 'তাখাসসুস ফিল ফিক্',
+        title: 'পাঠ্যসূচি: ফতোওয়ায়ে রযবীয়া ও বাহারে শরীয়াত',
+        darood: 'ফয়যানে মদীনা, বাবুল মদীনা করাচী',
+        html: `<p>এই কোর্সে ব্যক্তিগতভাবে <strong>ফতোওয়ায়ে রযবীয়া (সম্পূর্ণ ৩০ খন্ড)</strong>, <strong>বাহারে শরীয়াত (২০ অধ্যায়)</strong> এবং আহলে সুন্নাতের মুফতীদের ফতোওয়ার সংকলন অধ্যয়ন আবশ্যক।</p>`
+      },
+      {
+        id: 'page-133',
+        module: 'edu',
+        category: 'তাখাসসুস ফিল ফিক্',
+        title: 'ফতোওয়া লেখার ধাপ ও সনদ',
+        darood: 'মুতাখাসসিস, নায়েবে মুফতি ও মুফতী',
+        html: `<p>• <strong>১,২০০ ফতোওয়া</strong> লিখে “মুতাখাসসিস ফিল ফিক্” সনদ<br>• আরও <strong>১,৪০০ ফতোওয়া</strong> লিখে “নায়েবে মুফতি” পদ<br>• আরও <strong>১,৪০০ ফতোওয়া</strong> লেখার পর মজলিশে ইফতার অনুমতি সাপেক্ষে “মুফতী ও মুসাদ্দিক” (ফতোওয়া সত্যায়ন করার উপযুক্ত) বলে বিবেচিত হন।<br>এছাড়া এক বছরের <strong>তাখাসসুস ফিল ফুনুন ও তাওকীত</strong> কোর্সও রয়েছে।</p>`
+      },
+      {
+        id: 'page-134',
+        module: 'edu',
+        category: 'হজ্ব ও ওমরা',
+        title: 'মক্কা-মদীনার সফরের সহায়ক কিতাব',
+        darood: 'রফিকুল হারামাঈন',
+        html: `<p>সঠিক নিয়মে হজ্ব ও ওমরা পালনের জন্য প্রশিক্ষণ ও কিতাব বিতরণ হাজীদের জন্য বড় সহায়ক।</p>`
+      },
+      {
+        id: 'page-135',
+        module: 'edu',
+        category: 'উচ্চশিক্ষা',
+        title: 'কলেজ ও বিশ্ববিদ্যালয়ে সুন্নাতের দাওয়াত',
+        darood: 'শোবায়ে তালিম',
+        html: `<p>আধুনিক শিক্ষায় শিক্ষিত তরুণদের মাঝে কুরআন ও সুন্নাতের ভালোবাসা ছড়িয়ে দিতে বিশেষ কার্যক্রম চালু রয়েছে।</p>`
+      },
+      {
+        id: 'page-136',
+        module: 'edu',
+        category: 'হিফয ও নাযেরা',
+        title: 'বিশুদ্ধ তিলাওয়াত ও মাখরাজ',
+        darood: 'মাদরাসাতুল মদীনা',
+        html: `<p>ছোট ও বড় উভয় শ্রেণির জন্য বিশুদ্ধ তিলাওয়াত ও মাখরাজের উপর বিশেষ গুরুত্ব দেওয়া হয়।</p>`
+      },
+      {
+        id: 'page-137',
+        module: 'edu',
+        category: 'ফিকহ ও তাওকীত',
+        title: 'নামাযের সময় নির্ণয় ও গবেষণামূলক দক্ষতা',
+        darood: 'তাখাসসুস ফিল ফুনুন ও তাওকীত',
+        html: `<p>এক বছরের বিশেষ কোর্সের মাধ্যমে নামাযের সময় নির্ণয় ও ফিকহী গবেষণায় দক্ষ ওলামা তৈরি করা হয়।</p>`
+      },
+      {
+        id: 'page-138',
+        module: 'edu',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ১০ সারসংক্ষেপ: হাজী প্রশিক্ষণ ও শিক্ষাপ্রতিষ্ঠান',
+        darood: 'মাদরাসা, জামেয়া ও তাখাসসুস',
+        html: `<p>হাজীদের প্রশিক্ষণ থেকে শুরু করে হিফয, আলিম-আলিমা কোর্স, হাসপাতাল এবং মুফতী কোর্স পর্যন্ত বিস্তৃত শিক্ষা কাঠামো গড়ে উঠেছে।</p>`
+      },
+
+      /* =====================================================================
+         MODULE 11: শরীয়্যাহ, দারুল ইফতা, প্রকাশনা ও গবেষণা (page-139 to page-154)
+      ===================================================================== */
+      {
+        id: 'page-139',
+        module: 'darul',
+        category: 'গবেষণা ও শরীয়্যাহ',
+        title: 'মজলিশ তাহকিকাতে শরীয়্যাহ',
+        darood: 'ওলামা ও মুফতিয়ানে কিরাম',
+        html: `<p>মুসলমানদের মাঝে আগত নিত্যনতুন সমস্যার সমাধানের জন্য <strong>“মজলিশ তাহকিকাতে শরইয়্যাহ”</strong> প্রতিষ্ঠা করা হয়েছে, যা দা'ওয়াতে ইসলামীর মুবাল্লিগ, ওলামা ও মুফতিয়ানে কিরাম দ্বারা গঠিত।</p>`
+      },
+      {
+        id: 'page-140',
+        module: 'darul',
+        category: 'দারুল ইফতা',
+        title: 'দারুল ইফতা আহলে সুন্নাত (১০টি শাখা)',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর দরূদ শরীফ পাঠ করা ভুলে গেলো...” (তাবারানী)',
+        html: `<p>পাকিস্তানের বিভিন্ন শহরে অবস্থিত দারুল ইফতা আহলে সুন্নাতের <strong>১০টি শাখা</strong> থেকে প্রতি মাসে প্রায় <strong>৪৫,০০০ (পয়তাল্লিশ হাজার)</strong>-ও অধিক উত্তর (ইন্টারনেটে প্রকাশিত ফতোওয়াসহ) প্রকাশ করা হয়।</p>`
+      },
+      {
+        id: 'page-141',
+        module: 'darul',
+        category: 'দারুল ইফতা',
+        title: 'টেলিফোন ও সরাসরি সাক্ষাতে সমাধান',
+        darood: 'শরয়ী দিকনির্দেশনা',
+        html: `<p>অধিকাংশ ফতোওয়া কম্পিউটারে কম্পোজ করে দেওয়া হয়। এছাড়াও হাজারো ইসলামী ভাই টেলিফোন এবং সরাসরি সাক্ষাৎ করে তাদের সমস্যার সমাধান নিয়ে নিজেদের কর্মকাণ্ড পবিত্র শরীয়াত অনুযায়ী পরিচালনা করেন।</p>`
+      },
+      {
+        id: 'page-142',
+        module: 'darul',
+        category: 'ইন্টারনেট ও আইটি',
+        title: 'ওয়েবসাইট: www.dawateislami.net',
+        darood: 'বিশ্বব্যাপী অনলাইন দাওয়াত',
+        html: `<p>দা'ওয়াতে ইসলামীর ওয়েবসাইট <strong>www.dawateislami.net</strong> এবং বিভিন্ন বিভাগের ওয়েবসাইটের মাধ্যমে দুনিয়া জুড়ে ইসলামের বার্তা প্রসার করা হচ্ছে।</p>`
+      },
+      {
+        id: 'page-143',
+        module: 'darul',
+        category: 'অনলাইন দারুল ইফতা',
+        title: 'সরাসরি দারুল ইফতা আহলে সুন্নাত (অনলাইন)',
+        darood: 'সারা দুনিয়ার মুসলমানদের প্রশ্নের উত্তর',
+        html: `<p>ওয়েবসাইটের মাধ্যমে দারুল ইফতা আহলে সুন্নাতের নিকট সারা দুনিয়ার মুসলমানদের জিজ্ঞাসিত মাসআলার সমাধান দেওয়া হয়, কাফেরদের সমালোচনার উত্তর দেওয়া হয় এবং তাদেরকে ইসলামের দাওয়াত পেশ করা হয়।</p>`
+      },
+      {
+        id: 'page-144',
+        module: 'darul',
+        category: 'প্রকাশনা প্রতিষ্ঠান',
+        title: 'মাকতাবাতুল মদীনা ও নিজস্ব প্রেস',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর একবার দরূদ শরীফ পড়ে...” (মুসলিম শরীফ)',
+        html: `<p><strong>মাকতাবাতুল মদীনা</strong>-এর মাধ্যমে আ'লা হযরত <span class="arabic-text">رَحْمَۃُ اللّٰہِ تَعَالٰی عَلَیْہ</span>, আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> ও অন্যান্য ওলামায়ে আহলে সুন্নাতের কিতাব লক্ষ লক্ষ কপি মুদ্রিত হয়ে মানুষের হাতে পৌঁছাচ্ছে। দা'ওয়াতে ইসলামী নিজস্ব প্রেসও প্রতিষ্ঠা করেছে এবং লক্ষ লক্ষ ক্যাসেট ও VCD বিতরণ করছে।</p>`
+      },
+      {
+        id: 'page-145',
+        module: 'darul',
+        category: 'আল মদীনাতুল ইলমিয়্যাহ',
+        title: 'শিক্ষা, গবেষণা ও প্রকাশনা বিভাগ',
+        darood: 'وَلَمَا وَمُفْتِیَانِ کِرَام',
+        html: `<p><strong>“আল মদীনাতুল ইলমিয়্যাহ”</strong> দা'ওয়াতে ইসলামীর ওলামা ও মুফতিয়ানে কিরাম দ্বারা গঠিত বিভাগ, যা শুধুমাত্র শিক্ষা, গবেষণা ও প্রকাশনার দায়িত্ব পালন করে।</p>`
+      },
+      {
+        id: 'page-146',
+        module: 'darul',
+        category: 'আল মদীনাতুল ইলমিয়্যাহ',
+        title: 'আল মদীনাতুল ইলমিয়্যাহর ৬টি শাখা',
+        darood: 'ছয়টি প্রধান শাখা',
+        html: `<p>১) আ'লা হযরতের কিতাব শাখা<br>২) দরসী তথা মাদরাসার পাঠ্য কিতাব শাখা<br>৩) আত্মসংশোধনমূলক কিতাব শাখা<br>৪) কিতাব পর্যবেক্ষণ শাখা<br>৫) সংকলন শাখা<br>৬) অনুবাদ শাখা।</p><p>এর সর্বপ্রথম প্রধান শাখা হচ্ছে সরকারে আ'লা হযরত ইমাম আহমদ রযা খাঁন <span class="arabic-text">رَحْمَۃُ اللّٰہِ تَعَالٰی عَلَیْہ</span> এর কিতাবগুলোকে বর্তমান যুগের চাহিদানুযায়ী সহজ ও সাবলীলভাবে প্রকাশ করা।</p>`
+      },
+      {
+        id: 'page-147',
+        module: 'darul',
+        category: 'তাফতিশ কুতুব',
+        title: 'মজলিশে তাফতিশ কুতুব ও রাসায়িলের প্রয়োজনীয়তা',
+        darood: 'হাদিস: “আমার উপর অধিক হারে দরূদে পাক পাঠ করো...” (আবু ইয়ালা)',
+        html: `<p>আগে দ্বীনি মাহফিলে কিতাব ২০/৩০ কপি বিক্রি হতো, এখন হাজারো কপি বিক্রি হচ্ছে। কিন্তু বাণিজ্যিক লাভের কারণে মুদ্রণগত ভুলত্রুটিপূর্ণ কিতাবও বাজারে আসছে। অসতর্কতামূলক কিতাব ছাপানোর ফলে গোমরাহী ও গুনাহে জারীয়ার মূলোৎপাটনের জন্য <strong>“মজলিশে তাফতিশ কুতুব ও রাসায়িল”</strong> প্রতিষ্ঠা করা হয়।</p>`
+      },
+      {
+        id: 'page-148',
+        module: 'darul',
+        category: 'তাফতিশ কুতুব',
+        title: 'কিতাব পর্যবেক্ষণ ও সনদ জারি',
+        darood: 'হাদিস: “কিয়ামতের দিন আমার নিকটতম ব্যক্তি সেই হবে...” (তিরমিযী)',
+        html: `<p>এই বিভাগ লেখক ও সংকলকদের কিতাবসমূহে আক্বীদাগত, কুফরী ও ঈমান বিধ্বংসী বাক্যাবলী, চরিত্রগত, আরবি ইবারত এবং ফিকহী মাসআলা সম্পর্কিত বিষয়ে পর্যবেক্ষণ করে সনদ জারি করে থাকে।</p>`
+      },
+      {
+        id: 'page-149',
+        module: 'darul',
+        category: 'আ\'লা হযরত',
+        title: 'ইমাম আহমদ রযা খাঁনের কিতাব সহজীকরণ',
+        darood: 'رَحْمَۃُ اللّٰہِ تَعَالٰی عَلَیْہ',
+        html: `<p>আ'লা হযরতের জটিল ও গভীর গবেষণামূলক গ্রন্থগুলো আধুনিক পাঠকের উপযোগী করে উপস্থাপন করা আল মদীনাতুল ইলমিয়্যাহর প্রধান কাজ।</p>`
+      },
+      {
+        id: 'page-150',
+        module: 'darul',
+        category: 'পাঠ্যপুস্তক',
+        title: 'দরসী কিতাব সম্পাদনা ও মানোন্নয়ন',
+        darood: 'দরসে নিজামী',
+        html: `<p>মাদরাসার শিক্ষার্থীদের জন্য নির্ভুল ও পরিচ্ছন্ন পাঠ্যপুস্তক সম্পাদনা করা হয়।</p>`
+      },
+      {
+        id: 'page-151',
+        module: 'darul',
+        category: 'প্রকাশনা',
+        title: 'লক্ষ লক্ষ কপি দ্বীনি কিতাবের প্রসার',
+        darood: 'মাকতাবাতুল মদীনা',
+        html: `<p>সুলভ ও নির্ভুল মুদ্রণের মাধ্যমে ঘরে ঘরে দ্বীনি জ্ঞান পৌঁছে দেওয়া হচ্ছে।</p>`
+      },
+      {
+        id: 'page-152',
+        module: 'darul',
+        category: 'ডিজিটাল দাওয়াত',
+        title: 'অনলাইন ফতোওয়া ও প্রশ্নোত্তর',
+        darood: 'www.dawateislami.net',
+        html: `<p>পৃথিবীর যেকোনো প্রান্ত থেকে ইন্টারনেটের মাধ্যমে শরয়ী সমাধান নেওয়ার সুবিধা রয়েছে।</p>`
+      },
+      {
+        id: 'page-153',
+        module: 'darul',
+        category: 'মান নিয়ন্ত্রণ',
+        title: 'ভুল ও গোমরাহী থেকে উম্মতকে রক্ষা',
+        darood: 'মজলিশে তাফতিশ কুতুব',
+        html: `<p>ছাপানোর আগে পাণ্ডুলিপি যাচাইয়ের মাধ্যমে নির্ভুল আক্বীদা ও ফিকহী তথ্য নিশ্চিত করা হয়।</p>`
+      },
+      {
+        id: 'page-154',
+        module: 'darul',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ১১ সারসংক্ষেপ: শরীয়্যাহ, দারুল ইফতা ও প্রকাশনা',
+        darood: 'গবেষণা, ফতোওয়া ও মানসম্মত প্রকাশনা',
+        html: `<p>দারুল ইফতা, আল মদীনাতুল ইলমিয়্যাহ, মাকতাবাতুল মদীনা ও তাফতিশ কুতুব—সব মিলে বিশুদ্ধ ইসলামী জ্ঞান সংরক্ষণ ও প্রচার করছে।</p>`
+      },
+
+      /* =====================================================================
+         MODULE 12: কোর্স, ইছালে সাওয়াব, অনুবাদ ও মাদানী চ্যানেল (page-155 to page-170)
+      ===================================================================== */
+      {
+        id: 'page-155',
+        module: 'channel',
+        category: 'বিভিন্ন কোর্স',
+        title: 'মুবাল্লিগ প্রশিক্ষণের কোর্সসমূহ',
+        darood: '৪১ দিন, ৬৩ দিন ও ৩০ দিনের কোর্স',
+        html: `<p>মুবাল্লিগদের প্রশিক্ষণের জন্য বিভিন্ন কোর্স: <strong>৪১ দিনের মাদানী কাফেলা ও মাদানী ইনআমাত কোর্স</strong>, <strong>৬৩ দিনের মাদানী তরবিয়তী কোর্স</strong>, <strong>ইমামত কোর্স</strong> এবং <strong>মুদাররিস কোর্স</strong> ইত্যাদি। ইশারা তথা সাংকেতিক ভাষায় বয়ান শেখার জন্য <strong>৩০ দিনের কুল্লে মদীনা কোর্স</strong> করানো হয়।</p>`
+      },
+      {
+        id: 'page-156',
+        module: 'channel',
+        category: 'ইছালে সাওয়াব',
+        title: 'মরহুমদের ইছালে সাওয়াবের জন্য কিতাব বিতরণ',
+        darood: 'ফয়যানে সুন্নাত ও নামাযের আহকাম',
+        html: `<p>আপন মরহুম আত্মীয়-স্বজনদের ইছালে সাওয়াবের জন্য তাদের নামসহ মুদ্রণ করে ফয়যানে সুন্নাত, নামাযের আহকাম, ইসলামী বোনদের নামায ও অন্যান্য ছোট-বড় কিতাব ও রিসালা বণ্টন করতে মাকতাবাতুল মদীনার সাথে যোগাযোগ করা যায়।</p>`
+      },
+      {
+        id: 'page-157',
+        module: 'channel',
+        category: 'বিবাহ-শাদীতে স্টল',
+        title: 'আনন্দ ও শোক অনুষ্ঠানে ফ্রি স্টল সেবা',
+        darood: 'মাকতাবাতুল মদীনার বস্তা (স্টল)',
+        html: `<p>বিয়ে-শাদী বা অন্যান্য আনন্দ ও শোক প্রকাশমূলক অনুষ্ঠানে পরিবারের পক্ষ থেকে ফ্রি রিসালা ও কিতাব বণ্টনের জন্য মাকতাবাতুল মদীনার বস্তা (স্টল) লাগানো হয়। এই সেবা মাকতাবাতুল মদীনার মাদানী কর্মচারীরাই করেন।</p>`
+      },
+      {
+        id: 'page-158',
+        module: 'channel',
+        category: 'অনুবাদ মজলিশ',
+        title: 'প্রায় ৩৬টি ভাষায় অনুবাদ (তালিকা)',
+        darood: 'হাদিস: “যে ব্যক্তির নিকট আমার আলোচনা হলো...” (আত্ তারগীব)',
+        html: `<p><strong>الْحَمْدُ لِلّٰہِ عَزَّ وَجَلَّ</strong> প্রায় <strong>৩৬টি ভাষায়</strong> অনুবাদ হচ্ছে। উল্লিখিত ১৮টি ভাষা:<br>(১) আরবি (২) ফারসি (৩) ইংরেজি (৪) ফ্রেঞ্চ (৫) সোয়াহিলি (৬) তামিল (৭) সিংলা (৮) চাইনিজ (৯) হিন্দি (১০) গুজরাটি (১১) ক্রিয়েল (১২) জার্মান (১৩) স্পেনিশ (১৪) রাশিয়ান (১৫) বাংলা (১৬) হাওসা (১৭) পাস্তু (১৮) ডেনিশ ইত্যাদি।</p>`
+      },
+      {
+        id: 'page-159',
+        module: 'channel',
+        category: 'ভিনদেশে ও তরবিয়্যতী ইজতিমা',
+        title: 'ভিনদেশে ইজতিমা ও দায়িত্বশীলদের তরবিয়্যতী ইজতিমা',
+        darood: '২/৩ দিনের তরবিয়্যতী ইজতিমা',
+        html: `<p>পৃথিবীর অনেক দেশে সুন্নাতে ভরা ইজতিমা হয়, যার বরকতে অমুসলিমরা মুসলমান হন এবং ইজতিমা শেষে মাদানী কাফেলা সফর করে। দেশে-বিদেশে যিম্মাদারদের জন্য <strong>২/৩ দিনের তরবিয়্যতী ইজতিমার</strong> ব্যবস্থা করা হয় যাতে হাজারো দায়িত্বশীল মাদানী কাজ সুচারুভাবে করার সংকল্প নিয়ে ফেরেন।</p><div class="quote-box">দা'ওয়াতে ইসলামী কী কাইয়ুম, সারে জাহাঁ মে মাছ জায়ে ধুম,<br>ইস পে ফিদা হো বাচ্চা বাচ্চা, ইয়া আল্লাহ্ মেরী ঝুলি ভরদে।</div>`
+      },
+      {
+        id: 'page-160',
+        module: 'channel',
+        category: 'মাদানী চ্যানেল',
+        title: 'মাদানী চ্যানেল প্রতিষ্ঠার প্রেক্ষাপট',
+        darood: 'হাদিস: “প্রতিটি উদ্দেশ্য সম্বলিত কাজ...” (মাতালিউল মুসাররাত)',
+        html: `<p>অগ্নিপূজারীর হোটেলের উদাহরণ দিয়ে বোঝানো হয় যে, টিভির ধ্বংসলীলা থেকে মানুষকে বাঁচাতে কেবল নিষেধ করা যথেষ্ট নয়; বরং ১০০% ইসলামী বিকল্প দেওয়া জরুরি। তাই সিনেমা, নাটক, গান-বাজনা, সংগীতের সুর ও নারী প্রদর্শনী থেকে মুক্ত রেখে নিজস্ব টিভি চ্যানেল খোলার সিদ্ধান্ত নেওয়া হয়।</p>`
+      },
+      {
+        id: 'page-161',
+        module: 'channel',
+        category: 'মাদানী চ্যানেল',
+        title: 'রমযানুল মুবারক ১৪২৯ হিজরী (২০০৮) সূচনা',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর সারাদিনে ৫০ বার দরূদ পড়ে...” (আল কওলুল বদী)',
+        html: `<p>মারকাযী মজলিশে শূরার অনেক কষ্টের বিনিময়ে <strong>রমযানুল মুবারক ১৪২৯ হিজরী (২০০৮ খ্রীষ্টাব্দ)</strong> থেকে <strong>মাদানী চ্যানেলের</strong> মাধ্যমে ঘরে ঘরে সুন্নাতের বার্তা পৌঁছানো শুরু হয়। যতক্ষণ মাদানী চ্যানেল চালু থাকে, ততক্ষণ মানুষ গুনাহে ভরা চ্যানেল থেকে বেঁচে থাকে।</p>`
+      },
+      {
+        id: 'page-162',
+        module: 'channel',
+        category: 'মাদানী চ্যানেলের বাহার',
+        title: 'বাহার ১: ওয়ার্কশপের অমুসলিম যুবকের ইসলাম গ্রহণ',
+        darood: 'মারকাযুল আউলিয়া (লাহোর)',
+        html: `<p>লাহোরের এক ওয়ার্কশপে কারিগররা অন্যান্য চ্যানেলের বদলে মাদানী চ্যানেল দেখতে শুরু করেন। সেখানকার এক অমুসলিম যুবক মাত্র <strong>৩ দিন</strong> দেখার পর আমীরে আহলে সুন্নাত <span class="arabic-text">دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ</span> এর সাদাসিধে আচরণে মুগ্ধ হয়ে কালেমা পড়ে মুসলমান হয়ে যান।</p>`
+      },
+      {
+        id: 'page-163',
+        module: 'channel',
+        category: 'মাদানী চ্যানেলের বাহার',
+        title: 'বাহার ২: এখন বাজে চ্যানেল দেখতে লজ্জাবোধ হয়',
+        darood: 'ইসলামী বোনের বর্ণনা',
+        html: `<p>গান-বাজনা ও টিভিতে আসক্ত এক পরিবারে ২০০৮ সালে মাদানী চ্যানেল চালু হওয়ার পর পরিবেশ পাল্টে যায়। সন্তানদের বাবা বলেন: “এখন অন্য বাজে চ্যানেল পরিবর্তন করতে আমার লজ্জা লাগে, কেননা আমি আত্তারী এবং আমার পীর ও মুর্শিদ মাদানী চ্যানেলে উপবিষ্ট রয়েছেন!”</p>`
+      },
+      {
+        id: 'page-164',
+        module: 'channel',
+        category: 'মাদানী চ্যানেলের বাহার',
+        title: 'বাহার ৩: মদের আড্ডা ও বিলিয়ার্ড ক্লাব বন্ধ',
+        darood: 'রিসালা: “খ্রীষ্টান কা কবুলে ইসলাম”',
+        html: `<p>লাহোরে এক ব্যক্তি বিলিয়ার্ড ক্লাবের আড়ালে মদ বিক্রি ও অশ্লীল ফিল্ম দেখাতেন। রমযান ১৪২৯ হিজরীতে মাদানী চ্যানেলের অনুষ্ঠান দেখে প্রভাবিত হয়ে তিনি তাওবা করেন এবং দুই দিনের মধ্যেই বিলিয়ার্ড ক্লাব বন্ধ করে দেন।</p>`
+      },
+      {
+        id: 'page-165',
+        module: 'channel',
+        category: 'মাদরাসাতুল মদীনা (অনলাইন)',
+        title: 'মাদরাসাতুল মদীনা অনলাইন (২০১১)',
+        darood: 'শাওয়ালুল মুকাররাম ১৪৩২ হিজরী (২০১১)',
+        html: `<p>শাওয়ালুল মুকাররাম ১৪৩২ হিজরী অনুযায়ী <strong>২০১১ সালে</strong> “মজলিশ মাদরাসাতুল মদীনা অনলাইন” শুরু হয়। এর মাধ্যমে পৃথিবীর বিভিন্ন দেশের ইসলামী ভাই ইন্টারনেটে ফী সাবীলিল্লাহ সঠিক মাখরাজসহ কুরআন এবং অজু, গোসল, তায়াম্মুম, নামায, যাকাত, রোযা ও হজ্বের শরয়ী আহকাম শিখেন।</p>`
+      },
+      {
+        id: 'page-166',
+        module: 'channel',
+        category: 'দারুল মদীনা',
+        title: 'দারুল মদীনা (২০১১)',
+        darood: '২৫ সফরুল মুযাফফর ১৪৩২ হিজরী (২০১১)',
+        html: `<p><strong>২৫ সফরুল মুযাফফর ১৪৩২ হিজরী অনুযায়ী ২০১১ সালে</strong> “দারুল মদীনা” বিভাগ প্রতিষ্ঠা করা হয়, যার উদ্দেশ্য উম্মতে মুস্তফার নতুন প্রজন্মকে সুন্নাতের সাজে সাজিয়ে ধর্মীয় ও পার্থিব শিক্ষায় শিক্ষিত করে তোলা।</p>`
+      },
+      {
+        id: 'page-167',
+        module: 'channel',
+        category: 'প্রচার কৌশল',
+        title: 'আধুনিক প্রযুক্তিতে ইসলামী বার্তা',
+        darood: 'মাদানী চ্যানেল ও অনলাইন',
+        html: `<p>স্যাটেলাইট টিভি ও ইন্টারনেটের ইতিবাচক ব্যবহারের মাধ্যমে ঘরে ঘরে নিরাপদ ইসলামী পরিবেশ তৈরি করা হয়েছে।</p>`
+      },
+      {
+        id: 'page-168',
+        module: 'channel',
+        category: 'আন্তর্জাতিক যোগাযোগ',
+        title: 'বিভিন্ন ভাষা ও সংস্কৃতিতে দাওয়াত',
+        darood: 'মজলিশে তারাজিম',
+        html: `<p>৩৬টি ভাষায় অনুবাদের ফলে ভাষাগত বাধা পেরিয়ে বিশ্বব্যাপী মানুষ দ্বীন বুঝতে পারছেন।</p>`
+      },
+      {
+        id: 'page-169',
+        module: 'channel',
+        category: 'শিক্ষা সমন্বয়',
+        title: 'দ্বীনি ও পার্থিব শিক্ষার মেলবন্ধন',
+        darood: 'দারুল মদীনা',
+        html: `<p>শিশুদের আধুনিক শিক্ষার পাশাপাশি ইসলামী আদব ও সুন্নাতের শিক্ষা দেওয়া দারুল মদীনার মূল লক্ষ্য।</p>`
+      },
+      {
+        id: 'page-170',
+        module: 'channel',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ১২ সারসংক্ষেপ: কোর্স, অনুবাদ ও মাদানী চ্যানেল',
+        darood: 'প্রশিক্ষণ, মিডিয়া ও অনলাইন শিক্ষা',
+        html: `<p>কোর্স, ইছালে সাওয়াব, ৩৬টি ভাষায় অনুবাদ, মাদানী চ্যানেল, মাদরাসাতুল মদীনা অনলাইন ও দারুল মদীনা দা'ওয়াতে ইসলামীর কার্যক্রমকে বিশ্বমানের রূপ দিয়েছে।</p>`
+      }
+    );
+  </script>
+
+  <!-- Part 4 (Final): Modules 13 & 14 (page-171 to page-210) -->
+  <script>
+    window.PAGES.push(
+      /* =====================================================================
+         MODULE 13: দা'ওয়াতে ইসলামীর ৮টি মাদানী ফুল (page-171 to page-186)
+      ===================================================================== */
+      {
+        id: 'page-171',
+        module: 'flowers',
+        category: '৮টি মাদানী ফুল',
+        title: 'মাদানী ফুল ১: দা\'ওয়াতে ইসলামীর মূল উদ্দেশ্য',
+        darood: 'আমীরে আহলে সুন্নাত دَامَتْ بَرَكَاتُهُمُ الْعَالِيَهِ এর পক্ষ থেকে',
+        html: `<p><strong>মদীনা (১):</strong> দা'ওয়াতে ইসলামীর মূল উদ্দেশ্য হচ্ছে, ইসলামিয়্যাত তথা ইসলামী দর্শনকে দুনিয়ার লোকদের কাছে এভাবে পৌঁছানো যে, মুবাল্লিগরা নিজেরাও সুন্নাতের সাজে সুসজ্জিত থাকবে এবং বিতর্কিত বিষয়গুলোর প্রতিউত্তর উক্ত বিষয়ে অভিজ্ঞ ওলামায়ে আহলে সুন্নাতের উপর ন্যস্ত করে (তবলীগ) প্রচার ও প্রসারের কাজ করতে থাকা।</p>`
+      },
+      {
+        id: 'page-172',
+        module: 'flowers',
+        category: '৮টি মাদানী ফুল',
+        title: 'মাদানী ফুল ২: ইসলামিয়াত তথা ইসলামী দর্শন (ইমামগণ)',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর জুমার দিন ২০০ বার দরূদ পড়ে...” (কানযুল উম্মাল)',
+        html: `<p><strong>মদীনা (২):</strong> ইসলামিয়াত দ্বারা উদ্দেশ্য হচ্ছে নবী করীম <span class="arabic-text">صَلَّی اللّٰہُ تَعَالٰی عَلَیْہِ وَاٰلِہٖ وَسَلَّم</span> এর ঐ সকল বাণী এবং কর্ম যার উপর ইমাম আযম আবু হানিফা, ইমাম মালিক, ইমাম শাফেয়ী ও ইমাম আহমদ বিন হাম্বল <span class="arabic-text">رَضِیَ اللّٰہُ تَعَالٰی عَنْہُمْ</span> সুপ্রতিষ্ঠিত ছিলেন; ইমাম আবুল হাসান আশআরী ও ইমাম আবু মানসূর মাতুরিদী <span class="arabic-text">رَضِیَ اللّٰہُ تَعَالٰی عَنْہُمَا</span> যার শিক্ষা দিয়েছিলেন।</p>`
+      },
+      {
+        id: 'page-173',
+        module: 'flowers',
+        category: '৮টি মাদানী ফুল',
+        title: 'মাদানী ফুল ২ (চলমান): আউলিয়া ও আ\'লা হযরতের ব্যাখ্যা',
+        darood: 'মুতামাদুল মুসতানাদ, তামহীদুল ঈমান ও হুসামুল হারামাঈন',
+        html: `<p>সরকারে বাগদাদ গাউছে পাক হযরত শায়খ আব্দুল কাদের জিলানী, সরকারে গরীবে নেওয়াজ খাজা মঈনুদ্দীন চিশতি, শায়খ বাহাউল হক ওয়াদ্দীন নকশবন্দী <span class="arabic-text">رَضِیَ اللّٰہُ تَعَالٰی عَنْہُمْ</span> যার প্রকৃত অনুসারী ছিলেন; ইবনে আবেদীন ও শাহ আব্দুল আযিয মুহাদ্দিস দেহলভী <span class="arabic-text">رَحْمَۃُ اللّٰہِ تَعَالٰی عَلَیْہِ</span> প্রমুখ যার প্রবক্তা ছিলেন—বিশেষত আ'লা হযরত ইমাম আহমদ রযা খাঁন <span class="arabic-text">رَحْمَۃُ اللّٰہِ تَعَالٰی عَلَیْہ</span> যিনি তা <strong>মুতামাদুল মুসতানাদ, তামহীদুল ঈমান ও হুসামুল হারামাঈন</strong> ইত্যাদি কিতাবে স্পষ্ট করে দিয়েছেন।</p>`
+      },
+      {
+        id: 'page-174',
+        module: 'flowers',
+        category: '৮টি মাদানী ফুল',
+        title: 'মাদানী ফুল ৩: আ\'লা হযরতের মাসলাক',
+        darood: 'হাদিস: “যে ব্যক্তি জুমার দিন আমার উপর দরূদ শরীফ পড়বে...” (কানযুল উম্মাল)',
+        html: `<p><strong>মদীনা (৩):</strong> সকল ইসলামী ভাই ও ইসলামী বোন আ'লা হযরতের মাসলাককে দৃঢ়ভাবে আঁকড়ে ধরবে। আ'লা হযরতের মাসলাক তাই যা সাহাবায়ে কিরাম ও পূর্ববর্তী বুযুর্গদের মাসলাক ছিল—অর্থাৎ আল্লাহ্র একত্ববাদ, শেষ নবী হিসেবে হুজুর <span class="arabic-text">صَلَّی اللّٰہُ تَعَالٰی عَلَیْہِ وَاٰلِہٖ وَسَلَّم</span> কে মান্য করা, জরুরীয়াতে দ্বীন অস্বীকার না করা, অবমাননা থেকে বিরত থাকা এবং বেয়াদবদের থেকে দূরত্ব বজায় রাখা।</p>`
+      },
+      {
+        id: 'page-175',
+        module: 'flowers',
+        category: '৮টি মাদানী ফুল',
+        title: 'মাদানী ফুল ৪: সত্যিকার ওলামাদের মর্যাদা ও আদব',
+        darood: 'কানযুল উম্মাল, ১০ম খন্ড, ৮৭ পৃষ্ঠা',
+        html: `<p><strong>মদীনা (৪):</strong> হযরত মুহাম্মদ বিন আলী <span class="arabic-text">رَضِیَ اللّٰہُ تَعَالٰی عَنْہُمَا</span> থেকে বর্ণিত: “আলিমের দু'রাকাত নামায আলিম নয় এমন ব্যক্তির সত্তর রাকাতের চেয়ে উত্তম।” তাই ওলামায়ে আহলে সুন্নাতের বিরোধিতা না করা, আদব ও সম্মানে উদাসীন না হওয়া এবং শরয়ী অনুমতি ছাড়া তাদের সমালোচনা ও গীবত না করা সকলের জন্য জরুরি।</p>`
+      },
+      {
+        id: 'page-176',
+        module: 'flowers',
+        category: 'মাদানী ফুল ৪',
+        title: 'আলিমের গীবত ও দোষ অন্বেষণের ভয়াবহতা',
+        darood: 'ফতোওয়ায়ে রযবীয়া, ২৩তম খন্ড, ৭১১ পৃষ্ঠা',
+        html: `<p>হযরত আবুল হাফস আল কবির <span class="arabic-text">رَحْمَۃُ اللّٰہِ تَعَالٰی عَلَیْہ</span> বলেন: “যে ব্যক্তি কোনো আলিমের গীবত করলো, কিয়ামতের দিন তার চেহারায় লেখা থাকবে এ ব্যক্তি আল্লাহ্র রহমত থেকে নৈরাশ।” হযরত আবু যর গিফারী <span class="arabic-text">رَضِیَ اللّٰہُ تَعَالٰی عَنْہُ</span> থেকে বর্ণিত: “আলিম জমিনে আল্লাহ্র দলিল ও প্রমাণ, সুতরাং যে আলিমের দোষ অন্বেষণ করলো সে ধ্বংস হয়ে গেল।”</p>`
+      },
+      {
+        id: 'page-177',
+        module: 'flowers',
+        category: 'মাদানী ফুল ৪',
+        title: 'আ\'লা হযরতের হুকুম: আলিমের অবজ্ঞা',
+        darood: 'ফতোওয়ায়ে রযবীয়া, ১০তম খন্ড, ১৪০ পৃষ্ঠা',
+        html: `<div class="arabic-block">مَنْ اَبْغَضَ عَالِمًا مِّنْ غَیْرِ سَبَبٍ ظَاہِرٍ خِیْفَ عَلَیْہِ الْکُفْرِ</div><p>আ'লা হযরত <span class="arabic-text">رَحْمَۃُ اللّٰہِ تَعَالٰی عَلَیْہ</span> বলেন: যদি আলিমের সমালোচনা এজন্য করে যে তিনি “আলিম”, তবে তা অকাট্য কুফরী; আর দুনিয়াবী শত্রুতায় গালি বা অপমান করলে সে বড় ফাসিক ও গুনাহগার; আর প্রকাশ্য কারণ ছাড়া ঘৃণা করলে কুফরীর আশঙ্কা রয়েছে।</p>`
+      },
+      {
+        id: 'page-178',
+        module: 'flowers',
+        category: 'মাদানী ফুল ৪',
+        title: 'কুফরী বাক্যসমূহ থেকে সতর্কতা ও তাওবা',
+        darood: 'বাহারে শরীয়াত, ফতোওয়ায়ে রযবীয়া ও আলমগিরী',
+        html: `<p>নিম্নোক্ত ধরনের অবমাননাকর বাক্য কুফরী: “আমি ফতোওয়া মানি না”, “মৌলভী লোকেরা কি জানে”, “মৌলভীরা সবাই বদমাশ”, “আলেমরা দেশ নষ্ট করে দিয়েছে”, “মৌলভীরা দ্বীনকে টুকরো টুকরো করেছে”, “ইলম দিয়ে কি করবো পকেটে টাকা থাকা চাই” ইত্যাদি। এমন কিছু অতীতে বলে থাকলে তাওবা, ঈমান, বিবাহ (বিবাহিত হলে) ও বাইয়াত নবায়ন করে নিন।</p>`
+      },
+      {
+        id: 'page-179',
+        module: 'flowers',
+        category: 'মাদানী ফুল ৪',
+        title: 'বদ মাযহাব ওলামাদের থেকে দূরত্ব',
+        darood: 'হাদিস: “তোমরা যেখানেই থাকো আমার উপর দরূদে পাক পড়ো...” (তাবারানী)',
+        html: `<p>মনে রাখবেন! সম্মান শুধুমাত্র <strong>ওলামায়ে আহলে সুন্নাতেরই</strong> করা যাবে। বাকি রইলো বদ মাযহাব ওলামা (অসৎ ওলামা), তাদের ছায়া থেকেও দূরে থাকুন; কেননা এদের সম্মান করা, বয়ান শোনা, কিতাব পড়া ও সঙ্গ অবলম্বন করা হারাম এবং ঈমানের জন্য বিষাক্ত ছোবল।</p>`
+      },
+      {
+        id: 'page-180',
+        module: 'flowers',
+        category: '৮টি মাদানী ফুল',
+        title: 'মাদানী ফুল ৫: আহলে সুন্নাতের অনুষ্ঠানসমূহ উদযাপন',
+        darood: 'জশ্নে বিলাদত, ঈদে মেরাজুন্নবী ও ওরস',
+        html: `<p><strong>মদীনা (৫):</strong> (ক) রবিউন নূর শরীফে ধুমধামের সাথে জশ্নে বিলাদত উদযাপন, প্রথম ১২ দিন লাইটিং ও পুরো মাস সবুজ পতাকা উড়ানো, ১২ তারিখ রাতে ইজতিমায়ে যিকর ও নাত ও সোবহে সাদিকে সালাত ও সালাম।<br>(খ) ঈদে মেরাজুন্নবী, খোলাফায়ে রাশেদীনের ওরস, গেয়ারভী শরীফ ও ২৫ সফরুল মুযাফফর রযা দিবস।<br>(গ) আউলিয়ায়ে কিরামের উরশের সময় মাজারের পাশের মসজিদে মাদানী কাফেলা পাঠানো।</p>`
+      },
+      {
+        id: 'page-181',
+        module: 'flowers',
+        category: '৮টি মাদানী ফুল',
+        title: 'মাদানী ফুল ৬: সাংগঠনিক আনুগত্য',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর দরূদ শরীফ পাঠ করা ভুলে গেলো...” (তাবারানী)',
+        html: `<p><strong>মদীনা (৬):</strong> সকল দা'ওয়াতে ইসলামী ওয়ালাদের উচিৎ কেন্দ্রীয় মজলিশে শূরা, নিজ দেশের ইনতিযামী কাবীনা এবং নিজ এলাকার মজলিশে মুশাওয়ারাত এমনকি যেলী মুশাওয়ারাতের নিগরানের শরীয়াতের গণ্ডির মধ্যে থেকে আনুগত্য করে দা'ওয়াতে ইসলামীর মাদানী কাজ করতে থাকা।</p>`
+      },
+      {
+        id: 'page-182',
+        module: 'flowers',
+        category: '৮টি মাদানী ফুল',
+        title: 'মাদানী ফুল ৭: গীবত থেকে বেঁচে থাকা',
+        darood: 'সাংগঠনিক শৃঙ্খলা ও সংশোধনের স্তর',
+        html: `<p><strong>মদীনা (৭):</strong> কোনো ইসলামী ভাইয়ের দোষ দেখলে শরয়ী অনুমতি ছাড়া অন্যের কাছে প্রকাশ করে গীবত না করে একাকী নম্রভাবে বুঝান; সফল না হলে নীরবতা ও দোয়া করুন। দ্বীনি কাজে ক্ষতির সম্ভাবনা থাকলে ক্রমান্বয়ে: যেলী মুশাওয়ারাত নিগরান → হালকা নিগরান → এলাকায়ী → শহর → ডিভিশন → দেশের ইনতিযামী কাবীনার নিগরানের সাথে যোগাযোগ করুন।</p>`
+      },
+      {
+        id: 'page-183',
+        module: 'flowers',
+        category: 'মাদানী ফুল ৭',
+        title: 'দ্বীনি কাজে ফ্যাসাদ সৃষ্টি থেকে সতর্কতা',
+        darood: 'হাদিস: “যে ব্যক্তি আমার উপর একবার দরূদ শরীফ পড়ে...” (মুসলিম শরীফ)',
+        html: `<p>শরীয়াতের অনুমতি ব্যতীত একজন লোককেও (যত বড় যিম্মাদার হোক) উক্ত ইসলামী ভাইয়ের দোষ বললে গুনাহ হয়ে যাবে। আর আপনার কারণে কথা ছড়িয়ে সাংগঠনিক সমস্যা ও মাদানী কাজের ক্ষতি হলে ফ্যাসাদ সৃষ্টির অভিযোগ ও কঠিন শাস্তির উপযুক্ত হবেন।</p>`
+      },
+      {
+        id: 'page-184',
+        module: 'flowers',
+        category: '৮টি মাদানী ফুল',
+        title: 'মাদানী ফুল ৮: সুন্নাতে ভরা ইজতিমায় বয়ান করার নিয়ম',
+        darood: 'দুটি সুনির্দিষ্ট ধরণ',
+        html: `<p><strong>মদীনা (৮):</strong> (ক) যাঁরা জ্ঞান ও আমলে উত্তম (দরসে নিজামী সমাপ্ত, নিয়মিত অধ্যয়নকারী, মুখস্থ শক্তি মজবুত ও শরয়ী ভুল করেন না), তাঁদের মুখস্থ বয়ান করার অনুমতি রয়েছে।<br>(খ) যাঁরা জ্ঞান-গরিমায় উপযুক্ত নন, তাঁরা ওলামায়ে আহলে সুন্নাতের কিতাব থেকে প্রয়োজনানুযায়ী কপি করে ডায়েরিতে লাগিয়ে দেখে দেখে হুবহু বয়ান করবেন।</p>`
+      },
+      {
+        id: 'page-185',
+        module: 'flowers',
+        category: 'দোয়া ও মুনাজাত',
+        title: 'রযা ও আত্তারের দোয়া',
+        darood: 'آمِیْن بِجَاہِ النَّبِیِّ الْاَمِیْن صَلَّی اللّٰہُ تَعَالٰی عَلَیْہِ وَاٰلِہٖ وَسَلَّم',
+        html: `<div class="quote-box">ইয়া রব্বে মুহাম্মদ! বেহরে রযা, আত্তার কি হো মাকবুল দোয়া,<br>হার “দা'ওয়াতে ইসলামী ওয়ালা” সুন্নাত কা আলম লেহরাতা রাহে।</div>`
+      },
+      {
+        id: 'page-186',
+        module: 'flowers',
+        category: 'সারসংক্ষেপ',
+        title: 'মডিউল ১৩ সারসংক্ষেপ: ৮টি মাদানী ফুল',
+        darood: 'আক্বীদা, আদব, শৃঙ্খলা ও বয়ানের নীতিমালা',
+        html: `<p>এই ৮টি মাদানী ফুল প্রতিটি মুবাল্লিগ ও ইসলামী ভাই-বোনের জন্য আক্বীদাগত দৃঢ়তা, ওলামাদের আদব, সাংগঠনিক আনুগত্য ও দায়িত্বশীল বয়ানের সুস্পষ্ট আচরণবিধি।</p>`
+      },
+
+      /* =====================================================================
+         MODULE 14: এক নজরে ৩৭টি বিভাগ, সুন্নাতের বাহার ও শাখা/যোগাযোগ (page-187 to page-210)
+      ===================================================================== */
+      {
+        id: 'page-187',
+        module: 'depts',
+        category: '৩৭টি বিভাগ (১–১০)',
+        title: 'বিভাগসমূহ ১ থেকে ১০',
+        darood: 'এক নজরে দা\'ওয়াতে ইসলামীর কতিপয় বিভাগ',
+        html: `<p>(১) মাদানী ইনআমাত<br>(২) মাদানী কাফেলা<br>(৩) বহির্বিশ্ব মজলিশ<br>(৪) মাদানী তরবিয়্যত গাহ<br>(৫) সাপ্তাহিক ইজতিমা মজলিশ<br>(৬) বহির্বিশ্বের তরবিয়্যাতি ইজতিমা মজলিশ<br>(৭) ইজতিমায়ি তথা সম্মিলিত ইতিকাফ (পবিত্র রমযান মাসে ৩০, ১০ দিন)<br>(৮) হজ্ব ও ওমরা মজলিশ<br>(৯) মাদানী মুযাকারা<br>(১০) জামেয়াতুল মদীনা (বালক)</p>`
+      },
+      {
+        id: 'page-188',
+        module: 'depts',
+        category: '৩৭টি বিভাগ (১১–২০)',
+        title: 'বিভাগসমূহ ১১ থেকে ২০',
+        darood: 'হাদিস: “আমার উপর অধিক হারে দরূদে পাক পাঠ করো...” (আবু ইয়ালা)',
+        html: `<p>(১১) জামেয়াতুল মদীনা (বালিকা)<br>(১২) মাদরাসাতুল মদীনা (বালক)<br>(১৩) মাদরাসাতুল মদীনা (খন্ডকালীন)<br>(১৪) মাদরাসাতুল মদীনা কোর্স<br>(১৫) মাদরাসাতুল মদীনা (বালিকা)<br>(১৬) মাদরাসাতুল মদীনা (প্রাপ্ত বয়স্ক)<br>(১৭) মাদরাসাতুল মদীনা (অনলাইন)<br>(১৮) দারুল মদীনা (বালক)<br>(১৯) দারুল মদীনা (বালিকা)<br>(২০) দারুল মদীনা (স্কুল)</p>`
+      },
+      {
+        id: 'page-189',
+        module: 'depts',
+        category: '৩৭টি বিভাগ (২১–৩০)',
+        title: 'বিভাগসমূহ ২১ থেকে ৩০',
+        darood: 'এক নজরে দা\'ওয়াতে ইসলামীর কতিপয় বিভাগ',
+        html: `<p>(২১) দারুল ইফতা আহলে সুন্নাত<br>(২২) আল মদীনা লাইব্রেরী<br>(২৩) তাখাসসুছ ফিল ফিকহ্<br>(২৪) মজলিশে ইলাজ তথা চিকিৎসা মজলিশ<br>(২৫) মজলিশে তাওক্বীত তথা (নামাযের) সময় নির্ণয়কারী মজলিশ<br>(২৬) মজলিশ কারকারদেগী ফরম ও মাদানী ফুল<br>(২৭) বিভিন্ন কোর্স (মাদানী ইনআমাত ও মাদানী কাফেলা কোর্স, কুফলে মদীনা কোর্স ইত্যাদি)<br>(২৮) আল মদীনাতুল ইলমিয়্যাহ<br>(২৯) মজলিশে তারাজিম তথা অনুবাদ মজলিশ<br>(৩০) মাকতাবাতুল মদীনা</p>`
+      },
+      {
+        id: 'page-190',
+        module: 'depts',
+        category: '৩৭টি বিভাগ (৩১–৩৭)',
+        title: 'বিভাগসমূহ ৩১ থেকে ৩৭',
+        darood: 'এক নজরে দা\'ওয়াতে ইসলামীর কতিপয় বিভাগ',
+        html: `<p>(৩১) মাকতাবাতুল মদীনার বস্তা (স্টল)<br>(৩২) মাদানী চ্যানেল<br>(৩৩) মজলিশ আই.টি<br>(৩৪) মুভি রিলে মজলিশ (বয়ান ইত্যাদির ভি.সি.ডি)<br>(৩৫) শোবায়ে তালিম তথা শিক্ষা প্রতিষ্ঠান বিভাগ<br>(৩৬) শোবায়ে তালিম তথা শিক্ষা প্রতিষ্ঠান বিভাগের কোর্স মজলিশ<br>(৩৭) খুসুসী তথা বিশেষ ইসলামী ভাইদের (অন্ধ, বোবা, বধির) মজলিশ।</p>`
+      },
+      {
+        id: 'page-191',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'মাদানী ইনআমাত ও মাদানী কাফেলা (১–২)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p><strong>(১) মাদানী ইনআমাত:</strong> প্রতিদিনের ফিক্রে মদীনা ও আত্মপর্যালোচনা।<br><strong>(২) মাদানী কাফেলা:</strong> সুন্নাত প্রশিক্ষণের জন্য আল্লাহ্র রাস্তায় সফর।</p>`
+      },
+      {
+        id: 'page-192',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'বহির্বিশ্ব ও তরবিয়্যত গাহ (৩–৪)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p><strong>(৩) বহির্বিশ্ব মজলিশ:</strong> বিশ্বব্যাপী দাওয়াতের সমন্বয়।<br><strong>(৪) মাদানী তরবিয়্যত গাহ:</strong> স্থায়ী সুন্নাত প্রশিক্ষণ কেন্দ্র।</p>`
+      },
+      {
+        id: 'page-193',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'সাপ্তাহিক ও তরবিয়্যতী ইজতিমা (৫–৬)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p><strong>(৫) সাপ্তাহিক ইজতিমা মজলিশ:</strong> প্রতি বৃহস্পতিবার ইশার পর সুন্নাতে ভরা ইজতিমা।<br><strong>(৬) বহির্বিশ্বের তরবিয়্যতী ইজতিমা মজলিশ:</strong> আন্তর্জাতিক দায়িত্বশীলদের প্রশিক্ষণ।</p>`
+      },
+      {
+        id: 'page-194',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'ইজতিমায়ি ইতিকাফ ও হজ্ব-ওমরা (৭–৮)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p><strong>(৭) ইজতিমায়ি ইতিকাফ:</strong> রমযানে ৩০ ও শেষ ১০ দিনের সম্মিলিত ইতিকাফ।<br><strong>(৮) হজ্ব ও ওমরা মজলিশ:</strong> হাজীদের প্রশিক্ষণ ও ফ্রি কিতাব বিতরণ।</p>`
+      },
+      {
+        id: 'page-195',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'মাদানী মুযাকারা ও জামেয়াতুল মদীনা (৯–১১)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p><strong>(৯) মাদানী মুযাকারা:</strong> প্রশ্নোত্তর আসর।<br><strong>(১০–১১) জামেয়াতুল মদীনা (বালক ও বালিকা):</strong> দরসে নিজামী আলিম ও আলিমা কোর্স।</p>`
+      },
+      {
+        id: 'page-196',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'মাদরাসাতুল মদীনা ধারা (১২–১৭)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p>বালক, খন্ডকালীন, কোর্স, বালিকা, প্রাপ্ত বয়স্ক এবং অনলাইন—সব স্তরেই বিশুদ্ধ কুরআন ও সুন্নাত শিক্ষা।</p>`
+      },
+      {
+        id: 'page-197',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'দারুল মদীনা স্কুল ধারা (১৮–২০)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p>বালক, বালিকা ও স্কুল শাখায় ধর্মীয় ও পার্থিব শিক্ষার সমন্বয়।</p>`
+      },
+      {
+        id: 'page-198',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'দারুল ইফতা, লাইব্রেরী ও তাখাসসুস (২১–২৩)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p>ফতোওয়া প্রদান, ইসলামী গ্রন্থাগার এবং দুই বছরের মুফতী কোর্স।</p>`
+      },
+      {
+        id: 'page-199',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'চিকিৎসা, তাওকীত ও কারকারদেগী (২৪–২৬)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p>মজলিশে ইলাজ (চিকিৎসা), নামাযের সময় নির্ণয় (তাওকীত) এবং কারকারদেগী ফরম ও মাদানী ফুল।</p>`
+      },
+      {
+        id: 'page-200',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'কোর্স, ইলমিয়্যাহ ও অনুবাদ (২৭–২৯)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p>বিভিন্ন প্রশিক্ষণ কোর্স, আল মদীনাতুল ইলমিয়্যাহ (গবেষণা) ও মজলিশে তারাজিম (অনুবাদ)।</p>`
+      },
+      {
+        id: 'page-201',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'মাকতাবাতুল মদীনা ও স্টল (৩০–৩১)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p>কিতাব ও রিসালা প্রকাশনা, নিজস্ব প্রেস এবং বিভিন্ন অনুষ্ঠানে ফ্রি/হাদিয়ায় স্টল সেবা।</p>`
+      },
+      {
+        id: 'page-202',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'মাদানী চ্যানেল, আইটি ও ভি.সি.ডি (৩২–৩৪)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p>১০০% ইসলামী টিভি চ্যানেল, ওয়েব/আইটি সেবা এবং বয়ান ও মুযাকারার ভি.সি.ডি/রিলে।</p>`
+      },
+      {
+        id: 'page-203',
+        module: 'depts',
+        category: 'বিভাগ কার্ড',
+        title: 'শোবায়ে তালিম ও খুসুসী মজলিশ (৩৫–৩৭)',
+        darood: 'বিভাগ প্রোফাইল',
+        html: `<p>শিক্ষাপ্রতিষ্ঠান বিভাগ, কোর্স মজলিশ এবং অন্ধ, বোবা ও বধির ভাইদের বিশেষ মজলিশ।</p>`
+      },
+      {
+        id: 'page-204',
+        module: 'depts',
+        category: 'সুন্নাতের বাহার',
+        title: 'সাপ্তাহিক ইজতিমায় অংশগ্রহণের আহ্বান',
+        darood: 'প্রত্যেক বৃহস্পতিবার ইশার নামাযের পর',
+        html: `<p>প্রত্যেক বৃহস্পতিবার ইশার নামাযের পর আপনার শহরে অনুষ্ঠিত দা'ওয়াতে ইসলামীর সাপ্তাহিক সুন্নাতে ভরা ইজতিমায় ভালো ভালো নিয়্যত সহকারে সারারাত অতিবাহিত করার মাদানী অনুরোধ রইল।</p>`
+      },
+      {
+        id: 'page-205',
+        module: 'depts',
+        category: 'সুন্নাতের বাহার',
+        title: 'আত্মসংশোধন ও বিশ্বব্যাপী দাওয়াতের মূলমন্ত্র',
+        darood: 'إِنْ شَاءَ اللهُ عَزَّ وَجَلَّ',
+        html: `<p>প্রত্যেক ইসলামী ভাই নিজের মধ্যে এই মাদানী যেহেন তৈরি করুন যে, <strong>“আমাকে নিজের এবং সারা দুনিয়ার মানুষের সংশোধনের চেষ্টা করতে হবে।”</strong> নিজের সংশোধনের জন্য মাদানী ইনআমাতের উপর আমল এবং সারা দুনিয়ার মানুষের সংশোধনের জন্য মাদানী কাফেলায় সফর করুন।</p>`
+      },
+      {
+        id: 'page-206',
+        module: 'depts',
+        category: 'উল্লিখিত রিসালাসমূহ',
+        title: 'প্রচ্ছদ ও শেষ পৃষ্ঠায় উল্লিখিত কিতাবসমূহ',
+        darood: 'মাকতাবাতুল মদীনা',
+        html: `<p>• আমি সংশোধন হতে চাই<br>• লজ্জাশীল যুবক<br>• চাঁদা সম্পর্কিত প্রশ্নোত্তর<br>• ক্ষমা ও মার্জনা</p>`
+      },
+      {
+        id: 'page-207',
+        module: 'depts',
+        category: 'বাংলাদেশ শাখা',
+        title: 'মাকতাবাতুল মদীনা — ঢাকা শাখাসমূহ',
+        darood: 'যোগাযোগের তথ্য',
+        html: `<p><strong>১) সায়েদাবাদ শাখা:</strong> ফয়যানে মদীনা জামে মসজিদ, জনপথ মোড়, সায়েদাবাদ, ঢাকা।<br>মোবাইল: <strong>০১৯২০০৭৮৫১৭</strong></p><p><strong>২) মুহাম্মদপুর শাখা (মহিলা):</strong> জামেয়াতুল মদীনা (মহিলা শাখা), তাজমহল রোড, মুহাম্মদপুর, ঢাকা।<br>মোবাইল: <strong>০১৭৪২৯৫৩৮৩৬</strong></p>`
+      },
+      {
+        id: 'page-208',
+        module: 'depts',
+        category: 'বাংলাদেশ শাখা',
+        title: 'মাকতাবাতুল মদীনা — চট্টগ্রাম ও নীলফামারী শাখা',
+        darood: 'যোগাযোগের তথ্য',
+        html: `<p><strong>৩) চট্টগ্রাম শাখা:</strong> কে. এম. ভবন, দ্বিতীয় তলা, ১১ আন্দরকিল্লা, চট্টগ্রাম।<br>মোবাইল: <strong>০১৮৪৫৪০৩৫৮৯, ০১৮১৩৬৭১৫৭২</strong></p><p><strong>৪) নীলফামারী শাখা:</strong> ফয়যানে মদীনা জামে মসজিদ, নিয়ামতপুর, সৈয়দপুর, নীলফামারী।<br>মোবাইল: <strong>০১৭১২৬৭১৪৪৬</strong></p>`
+      },
+      {
+        id: 'page-209',
+        module: 'depts',
+        category: 'অনলাইন যোগাযোগ',
+        title: 'ইমেইল, ওয়েবসাইট ও মাদানী চ্যানেল',
+        darood: 'মাকতাবাতুল মদীনা',
+        html: `<p><strong>ইমেইল:</strong> bdmaktabatulmadina26@gmail.com<br>bdtarajim@gmail.com</p><p><strong>ওয়েবসাইট:</strong> www.dawateislami.net</p><p><strong>মাদানী চ্যানেল দেখতে থাকুন।</strong></p>`
+      },
+      {
+        id: 'page-210',
+        module: 'depts',
+        category: 'সমাপ্তি',
+        title: 'সমাপ্তি ও দোয়া',
+        darood: 'صَلُّوا عَلَی الْحَبِیْب! صَلَّی اللّٰہُ تَعَالٰی عَلٰی مُحَمَّد',
+        html: `<div class="arabic-block">آمِیْن بِجَاہِ النَّبِیِّ الْاَمِیْن صَلَّی اللّٰہُ تَعَالٰی عَلَیْہِ وَاٰلِہٖ وَسَلَّم</div><p style="text-align:center;">দা'ওয়াতে ইসলামীর পরিচিতি — সম্পূর্ণ ২১০টি ভিউ সমাপ্ত। আল্লাহ্ তাআলা আমাদের সবাইকে কুরআন ও সুন্নাতের উপর অটল থাকার তাওফিক দান করুন। আমীন।</p>`
+      }
+    );
+
+    // Initialize initial render after ALL 210 pages are loaded
+    const _finalInitId = (window.location.hash || '#/page-001').replace('#/', '');
+    if (typeof renderPage === 'function') renderPage(_finalInitId);
+  </script>
+</body>
+</html>
